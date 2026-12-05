@@ -3,8 +3,12 @@ name: Verify
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'LICENSE'
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 # Supersede an in-flight run when a newer commit lands on the same ref.
 # head_ref names the PR branch on pull_request and is empty elsewhere, so a
