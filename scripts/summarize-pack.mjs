@@ -8,13 +8,16 @@
  * Usage: node scripts/summarize-pack.mjs <package-dir>
  */
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseManifest } from './manifest-schema.mjs';
 
-function extractSummary(markdown) {
-  const lines = markdown.split('\n');
+export function extractSummary(markdown) {
+  if (typeof markdown !== 'string') {
+    throw new TypeError('finalReport must be a string');
+  }
+  const lines = markdown.split(/\r?\n/);
   let inSummary = false;
   const summaryLines = [];
   for (const line of lines) {
@@ -33,6 +36,9 @@ export function generateReadme(manifest, finalReport) {
   const parsed = parseManifest(manifest);
   if (!parsed.success) {
     throw new Error(`Invalid manifest: ${parsed.error.message}`);
+  }
+  if (typeof finalReport !== 'string') {
+    throw new TypeError('finalReport must be a string');
   }
   const m = parsed.data;
   const frozenDate = formatDate(m.frozen_at);
@@ -84,13 +90,16 @@ See [\`docs/how-to-read-this.md\`](docs/how-to-read-this.md) for pack-specific r
 ${operatorSection}`;
 }
 
-// Only execute CLI logic when run directly, not when imported as a module
-const selfUrl = new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-const isMain = process.argv[1] != null &&
-  (process.argv[1].replace(/\\/g, '/') === selfUrl.replace(/\\/g, '/') ||
-   process.argv[1].endsWith('summarize-pack.mjs'));
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
 
-if (isMain) {
+if (isMainModule()) {
   const args = process.argv.slice(2);
   if (args.length === 0) {
     console.error('Usage: node scripts/summarize-pack.mjs <package-dir>');

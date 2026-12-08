@@ -30,3 +30,28 @@ export const PackManifestSchema = z.object({
 export function parseManifest(data) {
   return PackManifestSchema.safeParse(data);
 }
+
+export const CatalogTotalsSchema = z.object({
+  sections: z.number().int().min(1),
+  accepted_claims: z.number().int().min(0),
+  dispositioned: z.number().int().min(0),
+  unresolved_contradictions: z.number().int().min(0).optional(),
+  preserved_contradiction_records: z.number().int().min(0).optional(),
+});
+
+export const CatalogEntrySchema = z.object({
+  name: z.string().min(1),
+  topic: z.string().min(1),
+  frozen_at: z.string().datetime(),
+  totals: CatalogTotalsSchema,
+  link: z.string().regex(/^packages\/[A-Za-z0-9][A-Za-z0-9._-]*\/?$/, 'Must be a relative packages/<name>/ link'),
+});
+
+export const CatalogSchema = z.object({
+  packs: z.array(CatalogEntrySchema).min(1),
+});
+
+/** @param {unknown} data @returns {import('zod').SafeParseReturnType<unknown, import('zod').infer<typeof CatalogSchema>>} */
+export function parseCatalog(data) {
+  return CatalogSchema.safeParse(data);
+}
