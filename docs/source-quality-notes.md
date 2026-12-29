@@ -2,8 +2,6 @@
 
 This document accumulates per-arc findings about source quality, source-type compatibility, and evidence gaps discovered while running packs to freeze. It is a living record — each new pack arc contributes findings.
 
-<!-- Filled at v1 Experiment 1 closeout — see research-os/docs/experiment-1-proof.md when published. -->
-
 ---
 
 ## v0.1 Self-dogfood arc (research-os-self-dogfood)
@@ -66,3 +64,35 @@ The ollama-intern contradiction detector uses a Jaccard token-overlap prefilter.
 ### LLM discovery had 100% hallucination rate for this topic
 
 All 8 discovered URLs from `research-os discover run` in the first Section 07 session were wrong GitHub repos, wrong orgs, or invented paths. Operator-staged URLs via `urls.operator-staged.txt` were the reliable source-acquisition path for all 8 sections. Discovery is an optional accelerator — it is not reliable for code-repository topics where the source landscape is not broadly indexed by domain name alone.
+
+---
+
+## Experiment 3 Pack #2 arc (xrpl-creator-token-durability)
+
+*Pack frozen 2026-05-10. See `packages/xrpl-creator-token-durability/` for the full evidence base (7 sections, 251 accepted claims).*
+
+### Section-scoped waivers distinguish canonical protocol specs from multi-publisher ecosystems
+
+Sections 01–06 investigate canonical XRPL protocol semantics where XRPL Foundation documentation, XLS standards, and `rippled` records are the authoritative first-party specification. Each of those six sections carries a section-scoped `min_independent_publishers` waiver with explicit `compensating_controls[]`. By contrast, Section 07 (`07-metadata-and-off-chain-durability`) spans IPFS, Arweave, HTTP metadata hosting, and GitHub developer discussions, and cleared the global publisher-diversity floor with zero waivers — validating the v0.3.1 section-scoped waiver discipline.
+
+### Heuristic contradiction detection and closure-ledger seam accounting
+
+The heuristic contradiction detector completed cleanly across all 7 sections (0 lexical contradictions across 903+ pairs in Section 07), while semantic tensions (e.g., IPFS marketing vs. technical persistence framing) were routed via reviewer `source_repair` rather than false-positive contradiction entries. Section 07 also surfaced overlapping review windows (24 raw `accepted_for_synthesis` rows vs. 19 unique `claim_id`s), establishing the v0.3.2 effective-accepted-set admission rule.
+
+### Windows CRLF source cards require `.gitattributes -text`
+
+Ten Windows-frozen source-card JSON files carried CRLF line endings. Without a scoped `.gitattributes -text` entry, git's default LF normalization breaks SHA-256 receipt verification on Linux CI checkout.
+
+---
+
+## Experiment 3 Pack #3 arc (godot-export-runtime-durability)
+
+*Pack frozen 2026-05-10. See `packages/godot-export-runtime-durability/` for the full evidence base (7 sections, 276 accepted claims).*
+
+### Valve/Steam and console portals impose a public verification ceiling (F-44)
+
+All `partner.steamgames.com/*` and `store.steampowered.com/*` URLs return HTTP 200 as JavaScript-rendered shells with zero extractable prose and no known plain-text or Markdown alternate (unlike Apple's `developer.apple.com/documentation/*`). Console developer portals (Nintendo, Sony, Microsoft) are similarly login-gated or JS-rendered. Nine inaccessible URLs are recorded in the closed-surface ledger (`pack/audits/source-diversity-gaps.md`); accepted Steam distribution evidence comes from GodotSteam tooling and GitHub issue records.
+
+### Non-sequential section ordering surfaced pack-wide vs. section-scoped gate semantics (F-43, F-41)
+
+Running sections out of order (`01→03→05→02→04→06→07`) demonstrated that early canonical-engine sections required `gate.source_floor` waivers (`01` carried two; `03` carried one) while identically shaped later sections (`02`, `04`, `05`, `06`, `07`) passed without waivers once pack-wide independent publishers accumulated. This earned the v0.3.3 diagnostic split reporting both `pack-wide` and `section-scoped` counts (F-43) and converting `no_source_cluster_monopoly` from a noisy warning to an informational pass (F-41).

@@ -67,27 +67,46 @@ Before adding a package directory:
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `name` | string | yes | Package directory name (slug) |
-| `topic` | string | yes | The research question — copied verbatim from `research.yaml` |
-| `frozen_at` | ISO-8601 string | yes | Freeze timestamp from `research.yaml` |
-| `research_os_version` | string | yes | Version of research-os used to produce the pack |
-| `sections` | array | yes | Per-section summary (see below) |
-| `totals.sections` | number | yes | Total section count — must equal `sections.length` |
-| `totals.accepted_claims` | number | yes | Total accepted claims across all sections — must equal sum of `sections[].accepted_claims` |
-| `totals.dispositioned` | number | yes | Total dispositioned (excluded but not rejected) claims |
-| `totals.unresolved_contradictions` | number | yes | Unresolved cross-section contradictions at freeze |
-| `totals.preserved_contradiction_records` | number | no | Preserved/resolved contradiction records closed in the resolution ledger (omitted when zero) |
-| `freeze_receipt_sha256` | string | yes | sha256 of `pack/audits/freeze-receipt.json`. `verify-pack.mjs` checks this matches actual file |
-| `operator_notes` | string | no | Free-text notes from the pack operator |
+| `name` | string (`min(1)`) | yes | Package directory name (slug) |
+| `topic` | string (`min(1)`) | yes | The research question — copied verbatim from `research.yaml` |
+| `frozen_at` | ISO-8601 datetime string | yes | Freeze timestamp from `research.yaml` |
+| `research_os_version` | string (`min(1)`) | yes | Version of research-os used to produce the pack |
+| `sections` | array (`min(1)`) | yes | Per-section summary (see below) |
+| `totals.sections` | integer (`>= 1`) | yes | Total section count — must equal `sections.length` |
+| `totals.accepted_claims` | integer (`>= 0`) | yes | Total accepted claims across all sections — must equal sum of `sections[].accepted_claims` |
+| `totals.dispositioned` | integer (`>= 0`) | yes | Total dispositioned (excluded but not rejected) claims |
+| `totals.unresolved_contradictions` | integer (`>= 0`) | yes | Unresolved cross-section contradictions at freeze |
+| `totals.preserved_contradiction_records` | integer (`>= 0`) | no | Preserved/resolved contradiction records closed in the resolution ledger (omitted when zero) |
+| `freeze_receipt_sha256` | string (`/^[a-f0-9]{64}$/`) | yes | 64-character lowercase hex sha256 of `pack/audits/freeze-receipt.json`. `verify-pack.mjs` checks this matches actual file |
+| `operator_notes` | string | no | Free-text notes from the pack operator (defaults to `""`) |
 
 ### `sections[]` fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `id` | string | yes | Section ID matching `research.yaml` |
-| `accepted_claims` | number | yes | Accepted claims in this section |
-| `gate` | string | yes | Gate verdict: `pass`, `warn`, `fail`, `blocked`, or `pass_with_waiver` |
+| `id` | string (`min(1)`) | yes | Section ID matching `research.yaml` |
+| `accepted_claims` | integer (`>= 0`) | yes | Accepted claims in this section |
+| `gate` | enum | yes | Gate verdict: `pass`, `warn`, `fail`, `blocked`, or `pass_with_waiver` |
 | `synthesis_eligible` | boolean | yes | Whether the section is eligible for synthesis |
+
+---
+
+## `catalog.json` schema
+
+Validated by `CatalogSchema` / `parseCatalog` in `scripts/manifest-schema.mjs` and checked against every `packages/<name>/pack.manifest.json` by `scripts/verify-catalog.mjs`.
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `packs` | array (`min(1)`) | yes | One entry per admitted package under `packages/` |
+| `packs[].name` | string (`min(1)`) | yes | Must match `packages/<name>/pack.manifest.json`'s `name` and directory name |
+| `packs[].topic` | string (`min(1)`) | yes | Must match `pack.manifest.json` `topic` |
+| `packs[].frozen_at` | ISO-8601 datetime string | yes | Must match `pack.manifest.json` `frozen_at` |
+| `packs[].totals.sections` | integer (`>= 1`) | yes | Must match `pack.manifest.json` `totals.sections` |
+| `packs[].totals.accepted_claims` | integer (`>= 0`) | yes | Must match `pack.manifest.json` `totals.accepted_claims` |
+| `packs[].totals.dispositioned` | integer (`>= 0`) | yes | Must match `pack.manifest.json` `totals.dispositioned` |
+| `packs[].totals.unresolved_contradictions` | integer (`>= 0`) | no | Must match `pack.manifest.json` `totals.unresolved_contradictions` (defaults to `0` if omitted) |
+| `packs[].totals.preserved_contradiction_records` | integer (`>= 0`) | no | Must match `pack.manifest.json` `totals.preserved_contradiction_records` (defaults to `0` if omitted) |
+| `packs[].link` | string (`/^packages\/[A-Za-z0-9][A-Za-z0-9._-]*\/?$/`) | yes | Relative package link matching `packages/<name>/` |
 
 ---
 

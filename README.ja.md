@@ -51,7 +51,10 @@
 
 | パッケージ | トピック | 固定 | 受け入れられた主張 |
 |---------|-------|--------|-----------------|
+| [comfyui-workflow-durability](packages/comfyui-workflow-durability/) | ComfyUI ワークフローの耐久性 | 2026-05-09 | 302 |
 | [research-os-self-dogfood](packages/research-os-self-dogfood/) | research-os パッケージの構成 | 2026-05-08 | 296 |
+| [xrpl-creator-token-durability](packages/xrpl-creator-token-durability/) | XRPL クリエイタートークンの耐久性 | 2026-05-10 | 251 |
+| [godot-export-runtime-durability](packages/godot-export-runtime-durability/) | Godot ナラティブゲームビルドの耐久性 | 2026-05-10 | 276 |
 
 ---
 

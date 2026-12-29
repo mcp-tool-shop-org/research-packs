@@ -50,7 +50,10 @@
 
 | पैकेज | विषय | स्थिर | स्वीकृत दावे |
 |---------|-------|--------|-----------------|
+| [comfyui-workflow-durability](packages/comfyui-workflow-durability/) | ComfyUI वर्कफ़्लो स्थायित्व | 2026-05-09 | 302 |
 | [research-os-self-dogfood](packages/research-os-self-dogfood/) | research-os पैकेज संरचना | 2026-05-08 | 296 |
+| [xrpl-creator-token-durability](packages/xrpl-creator-token-durability/) | XRPL क्रिएटर-टोकन स्थायित्व | 2026-05-10 | 251 |
+| [godot-export-runtime-durability](packages/godot-export-runtime-durability/) | Godot नैरेटिव गेम बिल्ड स्थायित्व | 2026-05-10 | 276 |
 
 ---
 

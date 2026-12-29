@@ -29,7 +29,7 @@ Half-frozen packs do not get a directory.
   "research_os_version": "string",
   "sections": [
     {
-      "id": "string",
+      "id": "string (min 1 char)",
       "accepted_claims": "integer ≥ 0",
       "gate": "pass | warn | fail | blocked | pass_with_waiver",
       "synthesis_eligible": "boolean"
@@ -42,12 +42,12 @@ Half-frozen packs do not get a directory.
     "unresolved_contradictions": "integer ≥ 0",
     "preserved_contradiction_records": "integer ≥ 0 (optional; omitted when zero)"
   },
-  "freeze_receipt_sha256": "64-char hex",
-  "operator_notes": "string"
+  "freeze_receipt_sha256": "64-char lowercase hex (/^[a-f0-9]{64}$/)",
+  "operator_notes": "string (defaults to empty string)"
 }
 ```
 
-The schema is enforced at verify time via Zod in `scripts/manifest-schema.mjs`. A manifest that fails schema validation causes verify-pack to FAIL before any fingerprint checks run.
+The schema (`PackManifestSchema` / `parseManifest`) is enforced at verify time via Zod in `scripts/manifest-schema.mjs`, including `sections` having at least one item (`min(1)`). A manifest that fails schema validation causes `verify-pack` to FAIL before any fingerprint checks run.
 
 ### Gate values
 
@@ -65,6 +65,7 @@ All 8 sections of the v0.1 self-dogfood pack gate at `warn`.
 
 ```bash
 node scripts/verify-pack.mjs <package-dir> [<package-dir> ...]
+node scripts/verify-pack.mjs --help
 ```
 
 ### Steps
@@ -99,22 +100,24 @@ New packs fingerprint the post-freeze `research.yaml` and all files under `pack/
 ## verify-catalog command
 
 ```bash
-node scripts/verify-catalog.mjs
+node scripts/verify-catalog.mjs [repo-root]
+node scripts/verify-catalog.mjs --help
 ```
 
-Verifies `catalog.json` matches every published `packages/<name>/pack.manifest.json` (no missing/extra/duplicate entries; topic, `frozen_at`, `link`, and `totals` match).
+Verifies `catalog.json` against `CatalogSchema` (`parseCatalog` in `scripts/manifest-schema.mjs`) and confirms every published `packages/<name>/pack.manifest.json` matches (no missing/extra/duplicate entries; topic, `frozen_at`, `link`, and `totals` match).
 
 ## summarize-pack command
 
 ```bash
 node scripts/summarize-pack.mjs <package-dir>
+node scripts/summarize-pack.mjs --help
 ```
 
 Derives a deterministic README from `synthesis/final-report.md` + `pack.manifest.json`. Same inputs always produce the same output — load-bearing for `research-os pack publish` automation (Experiment 2).
 
 ## catalog.json
 
-Machine-readable index of every admitted pack:
+Machine-readable index of every admitted pack, validated by `CatalogSchema` (`packs` array with `min(1)` entries and `link` matching `/^packages\/[A-Za-z0-9][A-Za-z0-9._-]*\/?$/`):
 
 ```json
 {

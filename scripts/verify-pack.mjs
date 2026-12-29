@@ -5,19 +5,22 @@
  * Usage: node scripts/verify-pack.mjs <package-dir> [<package-dir> ...]
  *
  * Steps:
- *   1. Refuse if any of the 5 admission-contract files are missing.
- *   2. Parse pack.manifest.json via the Zod schema (refuse on schema violation).
- *   3. Compute sha256 of pack/audits/freeze-receipt.json and compare to manifest's freeze_receipt_sha256.
- *   4. Parse the freeze receipt and re-compute sha256 of every fingerprinted artifact.
- *   5. Print PASS with summary or FAIL with the offending file.
+ *   1. Refuse if any of the 5 admission-contract files are missing or unlisted package files exist.
+ *   2. Parse pack.manifest.json via the Zod schema (including totals cross-checks; refuse on violation).
+ *   3. Compute sha256 of pack/audits/freeze-receipt.json, compare to manifest's freeze_receipt_sha256,
+ *      and require verdict === "frozen" with no failing integrity_checks.
+ *   4. Re-compute sha256 of every fingerprinted artifact, verify published synthesis copies, check
+ *      package/pack completeness (or pinned legacy baseline), and verify raw-byte audit digests.
+ *   5. Verify README.md matches the deterministic output of summarize-pack.mjs.
+ *   6. Print PASS with summary or FAIL with the offending file/reason.
  */
 
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from 'node:fs';
 import { join, resolve, relative, isAbsolute } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { parseManifest } from './manifest-schema.mjs';
 import { generateReadme } from './summarize-pack.mjs';
+import { isMainModule } from './is-main.mjs';
 
 // The original four releases predate complete freeze inventories. Anchor
 // their missing bytes to the published checkout, never to a caller's files.
@@ -120,7 +123,9 @@ export function verifyPack(packageDir) {
   }
   const parsed = parseManifest(manifest);
   if (!parsed.success) {
-    const issues = parsed.error.issues.map(i => `  ${i.path.join('.')}: ${i.message}`).join('\n');
+    const issues = parsed.error.issues
+      .map((i) => (i.path.length > 0 ? `  ${i.path.join('.')}: ${i.message}` : `  ${i.message}`))
+      .join('\n');
     return { pass: false, reason: `pack.manifest.json schema violation:\n${issues}`, name: dirLabel };
   }
 
@@ -190,7 +195,6 @@ export function verifyPack(packageDir) {
   }
 
   let verified = 0;
-  const softWarnings = [];
   for (const entry of allFingerprints) {
     if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) {
       return { pass: false, reason: 'Invalid fingerprint entry in freeze-receipt.json', name: packName };
@@ -264,10 +268,20 @@ export function verifyPack(packageDir) {
     verified++;
   }
   const fail = reason => ({ pass: false, reason, name: packName });
-  if (!receipt.canonical_artifact_hashes?.length || !receipt.synthesis_hashes?.length ||
-      !covered.has('research.yaml') || !reports.has('synthesis/final-report.md') ||
-      !reports.has('synthesis/decision-brief.md')) {
-    return fail('Incomplete freeze fingerprints');
+  if (!receipt.canonical_artifact_hashes?.length) {
+    return fail('Incomplete freeze fingerprints: canonical_artifact_hashes is empty');
+  }
+  if (!receipt.synthesis_hashes?.length) {
+    return fail('Incomplete freeze fingerprints: synthesis_hashes is empty');
+  }
+  if (!covered.has('research.yaml')) {
+    return fail('Incomplete freeze fingerprints: missing research.yaml');
+  }
+  if (!reports.has('synthesis/final-report.md')) {
+    return fail('Incomplete freeze fingerprints: missing synthesis/final-report.md');
+  }
+  if (!reports.has('synthesis/decision-brief.md')) {
+    return fail('Incomplete freeze fingerprints: missing synthesis/decision-brief.md');
   }
   const orphan = files.find(path => path.startsWith('synthesis/') && !reports.has(path));
   if (orphan) return fail('Unlisted report: ' + orphan);
@@ -304,7 +318,6 @@ export function verifyPack(packageDir) {
   return {
     pass: true,
     name: packName,
-    softWarnings,
     summary: {
       sections: parsed.data.totals.sections,
       accepted_claims: parsed.data.totals.accepted_claims,
@@ -315,18 +328,23 @@ export function verifyPack(packageDir) {
   };
 }
 
-function isMainModule() {
-  if (!process.argv[1]) return false;
-  try {
-    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
-  } catch {
-    return false;
-  }
-}
+const USAGE = [
+  'Usage: node scripts/verify-pack.mjs <package-dir> [<package-dir> ...]',
+  '',
+  'Re-verifies one or more frozen research packs against pack.manifest.json,',
+  'pack/audits/freeze-receipt.json, published synthesis copies, and deterministic README.md.',
+  '',
+  'Options:',
+  '  -h, --help  Show this help message and exit 0',
+].join('\n');
 
-if (isMainModule()) {
+if (isMainModule(import.meta.url)) {
   // CLI entrypoint
   const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(USAGE);
+    process.exit(0);
+  }
   if (args.length === 0) {
     console.error('Usage: node scripts/verify-pack.mjs <package-dir> [...]');
     process.exit(1);
@@ -358,7 +376,6 @@ if (isMainModule()) {
       console.log(`PASS  ${result.name}`);
       console.log(`      sections=${s.sections} accepted_claims=${s.accepted_claims} artifacts_verified=${s.artifacts_verified}`);
       console.log(`      receipt_sha256=${s.receipt_sha256} (${s.receipt_bytes} bytes)`);
-      for (const w of result.softWarnings || []) console.log(`      ${w}`);
     } else {
       console.error(`FAIL  ${result.name}`);
       console.error(`      ${result.reason}`);

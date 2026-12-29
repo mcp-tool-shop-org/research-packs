@@ -43,7 +43,7 @@ The run order was non-sequential by design (01→03→05→02→04→06→07) to
 
 4. **`synthesis/cross-section-map.md`** — The full seven-layer cross-section evidence map. 1MB+ file; use it to trace claim clusters across sections.
 
-5. **`pack/audits/freeze-receipt.json`** — Fingerprint verification. Run `node ../../scripts/verify-pack.mjs .` from this directory to independently verify all artifact hashes against the receipt.
+5. **`pack/audits/freeze-receipt.json`** — Fingerprint verification. Run `node scripts/verify-pack.mjs packages/godot-export-runtime-durability` from the repository root to independently verify all artifact hashes against the receipt.
 
 ---
 
@@ -75,12 +75,12 @@ This pack has no preserved contradiction records (0 unresolved contradictions ac
 
 ## Verifying integrity
 
-From this directory:
+From the `research-packs` root:
 
 ```bash
-node ../../scripts/verify-pack.mjs .
+node scripts/verify-pack.mjs packages/godot-export-runtime-durability
 ```
 
 Expected output: `PASS  godot-export-runtime-durability` with `receipt_sha256=4578c15df1dc1eb4c2ba240b111bbc4810c335a6b7452b0f12ab768c5b3f6fab`.
 
-See [`../../docs/how-to-read-a-pack.md`](../../docs/how-to-read-a-pack.md) for the general guide.
+See [`docs/how-to-read-a-pack.md`](../../../docs/how-to-read-a-pack.md) for the general guide.

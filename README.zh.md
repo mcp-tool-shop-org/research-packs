@@ -51,7 +51,10 @@
 
 | 包 | 主题 | 冻结 | 已接受的声明 |
 |---------|-------|--------|-----------------|
+| [comfyui-workflow-durability](packages/comfyui-workflow-durability/) | ComfyUI 工作流持久性 | 2026-05-09 | 302 |
 | [research-os-self-dogfood](packages/research-os-self-dogfood/) | research-os 包结构 | 2026-05-08 | 296 |
+| [xrpl-creator-token-durability](packages/xrpl-creator-token-durability/) | XRPL 创作者代币持久性 | 2026-05-10 | 251 |
+| [godot-export-runtime-durability](packages/godot-export-runtime-durability/) | Godot 叙事游戏构建持久性 | 2026-05-10 | 276 |
 
 ---
 

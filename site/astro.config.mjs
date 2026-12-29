@@ -18,6 +18,10 @@ export default defineConfig({
         replacesTitle: false,
       },
       disable404Route: true,
+      components: {
+        Search: './src/components/Search.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/mcp-tool-shop-org/research-packs' },
       ],

@@ -5,15 +5,31 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 0
+    groups:
+      all-github-actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 0
+    groups:
+      vitest-suite:
+        patterns: ["vitest", "@vitest/*"]
+      all-npm:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "npm"
     directory: "/site"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 0
+    groups:
+      astro-stack:
+        patterns: ["astro", "@astrojs/*", "@tailwindcss/*", "tailwindcss", "@mcptoolshop/site-theme"]
+      all-npm:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
