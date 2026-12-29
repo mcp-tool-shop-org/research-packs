@@ -18,6 +18,21 @@ import { join, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseManifest } from './manifest-schema.mjs';
 
+// The original four releases predate complete freeze inventories. Anchor
+// their missing bytes to the published checkout, never to a caller's files.
+const historical = JSON.parse(readFileSync(new URL('./legacy-inventory.json', import.meta.url), 'utf8'));
+
+function inventory(dir, prefix = '') {
+  const paths = [];
+  for (const item of readdirSync(dir, { withFileTypes: true })) {
+    const path = prefix + item.name;
+    if (item.isDirectory()) paths.push(...inventory(join(dir, item.name), path + '/'));
+    else if (item.isFile()) paths.push(path);
+    else throw new Error('Expected a regular file or directory: ' + path);
+  }
+  return paths;
+}
+
 export const REQUIRED_FILES = [
   'pack/audits/freeze-receipt.json',
   'synthesis/final-report.md',
@@ -72,6 +87,13 @@ export function verifyPack(packageDir) {
     }
   } catch (e) {
     return { pass: false, reason: `Cannot inspect package directory: ${e.message}`, name: dirLabel };
+  }
+
+  let files;
+  try {
+    files = inventory(dir);
+  } catch (error) {
+    return { pass: false, reason: error.message, name: dirLabel };
   }
 
   // Step 1: Check admission contract files
@@ -131,6 +153,9 @@ export function verifyPack(packageDir) {
     ...(receipt.synthesis_hashes ?? []),
   ];
 
+  const legacy = historical[actualReceiptHash];
+  const covered = new Set(['audits/freeze-receipt.json']);
+  const reports = new Set();
   const packRoot = resolve(dir, 'pack');
   let packRootReal;
   try {
@@ -183,11 +208,8 @@ export function verifyPack(packageDir) {
 
     const { hash: actualHash } = sha256File(artifactPath);
     if (actualHash !== entry.sha256) {
-      // research.yaml is always modified by `research-os freeze` AFTER the receipt is written
-      // (frozen_at field + section status bumps). Its receipt hash reflects the pre-freeze state by design.
-      // This is a known freeze-implementation property — soft-warn, do not fail.
-      if (entry.path === 'research.yaml') {
-        softWarnings.push(`WARN  pack/research.yaml hash reflects pre-freeze state (known: freeze writes frozen_at + status after fingerprinting)`);
+      if (entry.path === 'research.yaml' && actualHash === legacy?.config) {
+        covered.add(entry.path);
         verified++;
         continue;
       }
@@ -197,7 +219,48 @@ export function verifyPack(packageDir) {
         name: packName,
       };
     }
+    if (covered.has(entry.path)) {
+      return { pass: false, reason: 'Duplicate fingerprint: ' + entry.path, name: packName };
+    }
+    covered.add(entry.path);
+    if (entry.path.startsWith('synthesis/')) {
+      const published = join(dir, entry.path);
+      if (!isRegularFile(published)) {
+        return { pass: false, reason: 'Missing published report: ' + entry.path, name: packName };
+      }
+      const expected = legacy?.name === 'research-os-self-dogfood' && entry.path === 'synthesis/final-report.md'
+        ? Buffer.from(readFileSync(artifactPath, 'utf8').replaceAll('\r\n', '\n'))
+        : readFileSync(artifactPath);
+      if (!readFileSync(published).equals(expected)) {
+        return { pass: false, reason: 'Published report mismatch: ' + entry.path, name: packName };
+      }
+      reports.add(entry.path);
+    }
     verified++;
+  }
+  const fail = reason => ({ pass: false, reason, name: packName });
+  if (!receipt.canonical_artifact_hashes?.length || !receipt.synthesis_hashes?.length ||
+      !covered.has('research.yaml') || !reports.has('synthesis/final-report.md') ||
+      !reports.has('synthesis/decision-brief.md')) {
+    return fail('Incomplete freeze fingerprints');
+  }
+  const orphan = files.find(path => path.startsWith('synthesis/') && !reports.has(path));
+  if (orphan) return fail('Unlisted report: ' + orphan);
+  const extra = files.filter(path => path.startsWith('pack/')).map(path => path.slice(5))
+    .filter(path => !covered.has(path)).sort();
+  if (legacy) {
+    const pairs = extra.map(path => [path, sha256File(join(packRoot, path)).hash]);
+    if (createHash('sha256').update(JSON.stringify(pairs)).digest('hex') !== legacy.supplement) {
+      return fail('Supplementary pack inventory mismatch');
+    }
+  } else {
+    if (extra.length) return fail('Unlisted artifact: ' + extra[0]);
+    for (const [field, path] of [['pack_audit_hash', 'audits/pack-audit.json'], ['handoff_hash', 'handoffs/cowork-handoff.json']]) {
+      if (receipt[field] !== undefined && (!covered.has(path) ||
+          sha256File(join(packRoot, path)).hash !== receipt[field])) {
+        return fail('Audit digest mismatch: ' + field);
+      }
+    }
   }
 
   return {

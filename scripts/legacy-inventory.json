@@ -1,0 +1,22 @@
+{
+  "8ae6763dd0038c4bd3334fa39bc1d745cf4ff394d7ea2e19193a5cc063192b6e": {
+    "name": "comfyui-workflow-durability",
+    "config": "98eb9c149e17713326db45a0e4cb176780ca22de1583ac0b2af1399a83305488",
+    "supplement": "6523fbdfb204ba3c2323edbb7f0e46abaa3779e3314c7ec18305c54684ff6e3e"
+  },
+  "4578c15df1dc1eb4c2ba240b111bbc4810c335a6b7452b0f12ab768c5b3f6fab": {
+    "name": "godot-export-runtime-durability",
+    "config": "9fe3248fc03d41eeb3defcc1eb7859935d21cc7e3d4f87c475257601748c3b1e",
+    "supplement": "29c6a759d8c2992283f9d4203dfa735aa83f70ff34e907805cb7e8d16f722599"
+  },
+  "04d90301128a2baf8907c0bd7e7f845c347e061f36a8dd5d1d99bb2ae9f1579c": {
+    "name": "research-os-self-dogfood",
+    "config": "a56cf7403e598f99605811308c14dcaf14b70968cc80df8f8535f5523c75dc26",
+    "supplement": "07978b41aa4fe47e48626712022b1bf1652aab2c7337ecfe66edbd63956df524"
+  },
+  "8f3f500ba285b885f719ed30ddd64e5d89337d5cb2c49c9ac2e9f235a936ae15": {
+    "name": "xrpl-creator-token-durability",
+    "config": "c4d482b4fe9a3b00cab70fbcb135f698e46df7679c334c0bc2bd1eb0efd8f121",
+    "supplement": "87f6f83c5ee0daabc0f9e811194f739f5c0641eb7317170cdbbe9309fa80c408"
+  }
+}
