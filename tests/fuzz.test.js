@@ -230,6 +230,7 @@ describe('PropertyBasedJavaScript fuzz suite', () => {
       buildMockPack(travDir);
       const outsideSha = createHash('sha256').update(readFileSync(join(travDir, 'README.md'))).digest('hex');
       const travReceipt = JSON.stringify({
+        verdict: 'frozen',
         canonical_artifact_hashes: [{ path: '../README.md', sha256: outsideSha }],
         synthesis_hashes: [],
       });

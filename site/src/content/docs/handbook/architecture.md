@@ -47,7 +47,7 @@ pack.manifest.json
                                    └─ synthesis_hashes[]           ──→  synthesis files
 ```
 
-Any modification to any fingerprinted artifact — claims, sources, reviews, synthesis — breaks the chain. The only soft-warn is `research.yaml` (a known freeze-implementation property: the file is written after fingerprinting, so its receipt hash reflects the pre-freeze state).
+Any modification to any fingerprinted artifact — claims, sources, reviews, synthesis, `README.md`, or audit digests — breaks verification. New packs fingerprint the final frozen `research.yaml` and every file under `pack/` except `audits/freeze-receipt.json`; only the four historical packs pinned in `scripts/legacy-inventory.json` use legacy supplemental baselines.
 
 ## research-os relationship
 
@@ -78,6 +78,7 @@ research-packs/
   packages/                   # one directory per frozen pack
   scripts/
     verify-pack.mjs           # sha256 re-verification
+    verify-catalog.mjs        # catalog.json vs manifest consistency check
     summarize-pack.mjs        # deterministic README deriver
     manifest-schema.mjs       # Zod schema for pack.manifest.json
   tests/                      # vitest suite (38 tests)

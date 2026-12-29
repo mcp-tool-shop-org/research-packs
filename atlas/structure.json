@@ -21,7 +21,7 @@
           "path": ".github/workflows/scorecard.yml"
         },
         {
-          "hash": "b6de103b9e56f61a8eba6cec766dd886b404721be96631ba71f5fc6aba24793f",
+          "hash": "41d105ad764057970e58c83aefba4786d337237c253e5fa7832529b297e5f454",
           "path": ".github/workflows/verify.yml"
         }
       ],
@@ -44,7 +44,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "f9a7afe108ec212692969c8ac40a496e0852bfb895b73f638b7e3406ebb25172",
+          "hash": "de4de6f27a3332ff76f2f78055c2969b19460069b4883664826fbb6123bcac32",
           "path": "docs/artifact-contract.md"
         },
         {
@@ -1815,7 +1815,7 @@
           "path": "packages/comfyui-workflow-durability/synthesis/working-report.md"
         },
         {
-          "hash": "57f25bbc9710291ad2398d2c1298f769ea60a047319e50b0ebdc212b84b6f700",
+          "hash": "859ac04ebc944645839a627a83475372b1597816577310292e931ed1ea96de7d",
           "path": "packages/godot-export-runtime-durability/README.md"
         },
         {
@@ -5611,7 +5611,7 @@
           "path": "packages/research-os-self-dogfood/synthesis/working-report.md"
         },
         {
-          "hash": "18d8bc2451f975c56a091f885e11e5c83ddf7fabf017d4dd94dd77937c32f5c9",
+          "hash": "a6550f4129b602de7a982707b500bca30968b3e3ca237ed04d764f64a5e18a9d",
           "path": "packages/xrpl-creator-token-durability/README.md"
         },
         {
@@ -7594,7 +7594,7 @@
           "path": "package-lock.json"
         },
         {
-          "hash": "90596212bdf6c444c425cb64733adccf320466d200d47ea84e2c73d4bd27ef43",
+          "hash": "999356b4180eb9dd359a905c876a705944690fe2447cfde971d65c40ee93f067",
           "path": "package.json"
         }
       ],
@@ -7626,7 +7626,7 @@
             "parseCatalog",
             "parseManifest"
           ],
-          "hash": "ca5d78f3ad410a933682937d8c2da46c1467521edd4d1f3d071c7fede06c01f6",
+          "hash": "321bf4d8305ff51259306a038429a647eefc570890a6c89a4d34867c24571dec",
           "importNames": [
             {
               "form": "import",
@@ -7650,6 +7650,8 @@
           "path": "scripts/manifest-schema.mjs"
         },
         {
+          "entry": "generateReadme",
+          "entryRule": 1,
           "exports": [
             "extractSummary",
             "generateReadme"
@@ -7688,7 +7690,77 @@
           "importsFiles": [
             "scripts/manifest-schema.mjs"
           ],
-          "path": "scripts/summarize-pack.mjs"
+          "path": "scripts/summarize-pack.mjs",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 36,
+                  "name": "parseManifest",
+                  "target": {
+                    "file": "scripts/manifest-schema.mjs"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "generateReadme"
+            }
+          ]
+        },
+        {
+          "entry": "verifyCatalog",
+          "entryRule": 1,
+          "exports": [
+            "verifyCatalog"
+          ],
+          "failurePaths": [
+            {
+              "in": "verifyCatalog",
+              "kind": "catch",
+              "line": 31
+            },
+            {
+              "in": "verifyCatalog",
+              "kind": "catch",
+              "line": 94
+            },
+            {
+              "in": "isMainModule",
+              "kind": "catch",
+              "line": 161
+            }
+          ],
+          "hash": "cf2999ec4f1da1472a46db5f60a86a0cd5c23fe96f7d5ab2e680f9345f01d925",
+          "importsFiles": [
+            "scripts/manifest-schema.mjs"
+          ],
+          "path": "scripts/verify-catalog.mjs",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 35,
+                  "name": "parseCatalog",
+                  "target": {
+                    "file": "scripts/manifest-schema.mjs"
+                  }
+                },
+                {
+                  "line": 99,
+                  "name": "parseManifest",
+                  "target": {
+                    "file": "scripts/manifest-schema.mjs"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "verifyCatalog"
+            }
+          ]
         },
         {
           "entry": "verifyPack",
@@ -7701,17 +7773,12 @@
             {
               "in": "inventory",
               "kind": "throw",
-              "line": 31
+              "line": 32
             },
             {
               "in": "isRegularFile",
               "kind": "catch",
-              "line": 61
-            },
-            {
-              "in": "verifyPack",
-              "kind": "catch",
-              "line": 88
+              "line": 68
             },
             {
               "in": "verifyPack",
@@ -7721,46 +7788,68 @@
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 111
+              "line": 102
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 137
+              "line": 118
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 163
+              "line": 144
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 202
+              "line": 188
+            },
+            {
+              "in": "verifyPack",
+              "kind": "catch",
+              "line": 227
             },
             {
               "in": "isMainModule",
               "kind": "catch",
-              "line": 284
+              "line": 322
             },
             {
               "kind": "catch",
-              "line": 307
+              "line": 345
             }
           ],
-          "hash": "89969e03652f13307005b19a1f93cc9cf71789126d8423c501a17e1dceaa16c4",
+          "hash": "97191131b80289ecca44a3b57d123c4c21563332ca65d1569842b55083b19cbb",
           "importsFiles": [
-            "scripts/manifest-schema.mjs"
+            "scripts/manifest-schema.mjs",
+            "scripts/summarize-pack.mjs"
           ],
           "path": "scripts/verify-pack.mjs",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 114,
+                  "line": 121,
                   "name": "parseManifest",
                   "target": {
                     "file": "scripts/manifest-schema.mjs"
+                  }
+                },
+                {
+                  "inner": [
+                    {
+                      "line": 36,
+                      "name": "parseManifest",
+                      "target": {
+                        "file": "scripts/manifest-schema.mjs"
+                      }
+                    }
+                  ],
+                  "line": 296,
+                  "name": "generateReadme",
+                  "target": {
+                    "file": "scripts/summarize-pack.mjs"
                   }
                 }
               ],
@@ -7780,20 +7869,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 15,
+          "reads": 24,
           "where": [
             "caller"
           ],
           "writes": 1
         }
       ],
-      "outsideReads": 15,
+      "outsideReads": 24,
       "outsideWrites": 1,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 4,
+      "testedBy": 6,
       "unresolvedSites": 0
     },
     {
@@ -7950,7 +8039,7 @@
           "path": "site/src/content.config.ts"
         },
         {
-          "hash": "6d5281fd059364a2d156f6ae1be95d4300b131e655b86e37c9271d4c403aed77",
+          "hash": "6b248e36bf1c587dd06a3bfcbcb789012e195c4c52501cdb2fb3c750a306544d",
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
@@ -7966,7 +8055,7 @@
           "path": "site/src/content/docs/handbook/reading-packs.md"
         },
         {
-          "hash": "07c702c56ae7a235f8d4e062388d0e02df2833ff35cdc045523a7584525e29dc",
+          "hash": "67f8e6ea62d57fdea356544886a011aee01eee4e814cfa7cc520e2947a880dc7",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
@@ -8143,7 +8232,7 @@
           "path": "tests/fixtures/mock-pack/synthesis/final-report.md"
         },
         {
-          "hash": "d6de6642773a2aefdce2088161adf35c7b9a74843f3553ffb0608356eb553339",
+          "hash": "ef96b26038cb5b4671af8be0041d03abefb3c3d533c5e17b3754e04e93c2f8c3",
           "importNames": [
             {
               "form": "import",
@@ -8199,11 +8288,14 @@
           "exports": [
             "buildMockPack"
           ],
-          "hash": "69c5b672d5a20f73e7ead9fb0883f86b84a714977fe8e17b80e67889e413fa54",
+          "hash": "f829c43412a4353a2917e691aa5f405cc99905c9fa784c2e2f5bc17aab32ca34",
+          "importsFiles": [
+            "scripts/summarize-pack.mjs"
+          ],
           "path": "tests/helpers/setup-mock-pack.mjs"
         },
         {
-          "hash": "107976e11522f263c78d87b7d5fcf9e9bc81c6a05458c0984cb0f8787c6ffcac",
+          "hash": "93dfff5dade8fe672f91d13e30b2893bc4e45d88f828af9eaa727c161533e9dc",
           "importNames": [
             {
               "form": "import",
@@ -8271,7 +8363,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "5734d3198e208ce0f1cb471c5754374e718e3c7b481e101902da5cbba00ce79a",
+          "hash": "e71aac3d1f1c0ad70eeafba437b83fc78ac325a1459ac1db8de2d2f29b762d96",
           "importNames": [
             {
               "form": "import",
@@ -8299,6 +8391,54 @@
             }
           ],
           "importsFiles": [
+            "scripts/verify-catalog.mjs",
+            "tests/helpers/setup-mock-pack.mjs"
+          ],
+          "names": [
+            "scripts/verify-pack.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/verify-catalog.test.mjs",
+          "spawns": [
+            "scripts/verify-catalog.mjs"
+          ],
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "128e4d631e5ced12c1d5fb31f4616e66a058b6201e1183d5bd9d248afa5b8650",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "scripts/verify-pack.mjs",
             "tests/helpers/setup-mock-pack.mjs"
           ],
           "packages": [
@@ -8587,6 +8727,14 @@
           "dir": "",
           "job": "verify",
           "programs": [
+            "node"
+          ],
+          "step": "Verify catalog"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
             "npm"
           ],
           "step": "Dependency audit"
@@ -8653,16 +8801,21 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "readers": [],
       "runs": [
+        {
+          "job": "verify",
+          "path": "scripts/verify-catalog.mjs",
+          "runKind": "executes"
+        },
         {
           "job": "verify",
           "path": "scripts/verify-pack.mjs",
@@ -8692,12 +8845,19 @@
         {
           "job": "verify",
           "matched": true,
+          "path": "tests/verify-catalog.test.mjs",
+          "runKind": "executes",
+          "via": "vitest"
+        },
+        {
+          "job": "verify",
+          "matched": true,
           "path": "tests/verify-pack.test.mjs",
           "runKind": "executes",
           "via": "vitest"
         }
       ],
-      "runsCount": 5,
+      "runsCount": 7,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -8713,7 +8873,7 @@
       "tests": [
         {
           "coverage": true,
-          "files": 4,
+          "files": 5,
           "job": "verify",
           "junit": true,
           "runner": "vitest",
@@ -8734,11 +8894,7 @@
           "branches": [
             "main"
           ],
-          "event": "push",
-          "paths-ignore": [
-            "**/*.md",
-            "LICENSE"
-          ]
+          "event": "push"
         },
         {
           "event": "workflow_dispatch"
@@ -8764,8 +8920,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "41681b8a68c56aa333901b372747b387ac9cf18d",
-    "tracked": 1911
+    "commit": "43e8404ad656669ff0d66358fb4bd6cc0af68b8d",
+    "tracked": 1913
   },
   "landings": [
     {
@@ -8777,6 +8933,18 @@
         }
       ],
       "target": ".gitattributes",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/verify-catalog.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".github/workflows/verify.yml",
       "writers": []
     },
     {
@@ -8990,6 +9158,16 @@
     {
       "readers": [
         {
+          "by": "scripts/verify-catalog.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify-catalog.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
           "by": "tests/fuzz.test.js",
           "call": "readFileSync",
           "confidence": "ast",
@@ -9019,6 +9197,38 @@
         }
       ],
       "target": "package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/verify-catalog.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify-catalog.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify-catalog.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify-catalog.mjs",
+          "call": "statSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "tests/verify-pack.test.mjs",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages",
       "writers": []
     },
     {
@@ -9244,6 +9454,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 8,
+  "testFiles": 9,
   "unassigned": []
 }

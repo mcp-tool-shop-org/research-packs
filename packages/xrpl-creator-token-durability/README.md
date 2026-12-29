@@ -39,6 +39,7 @@ This package is part of the [`research-packs`](../../README.md) archive.
 To verify this pack's integrity: `node ../../scripts/verify-pack.mjs .` from this directory.
 
 See [`docs/how-to-read-this.md`](docs/how-to-read-this.md) for pack-specific reading notes.
+
 ---
 
 ## Operator notes

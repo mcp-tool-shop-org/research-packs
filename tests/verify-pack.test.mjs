@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { cpSync, mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
@@ -40,8 +40,16 @@ describe('verify-pack.mjs', () => {
     expect(runVerify(copy).code).toBe(1);
   });
 
-  it.each(['synthesis/final-report.md', 'synthesis/decision-brief.md', 'pack/research.yaml',
-    'pack/unlisted.md', 'synthesis/unlisted.md'])('refuses altered or unlisted %s', path => {
+  it.each([
+    'synthesis/final-report.md',
+    'synthesis/decision-brief.md',
+    'pack/research.yaml',
+    'pack/unlisted.md',
+    'synthesis/unlisted.md',
+    'README.md',
+    'unlisted-root.md',
+    'docs/unlisted-note.md',
+  ])('refuses altered or unlisted %s', path => {
     writeFileSync(join(tmpDir, path), 'changed');
     expect(verifyPack(tmpDir).pass).toBe(false);
     expect(runVerify(tmpDir).code).toBe(1);
@@ -52,20 +60,65 @@ describe('verify-pack.mjs', () => {
     expect(verifyPack(tmpDir).reason).toContain('Missing published report');
   });
 
-  it.each(['duplicate', 'canonical_artifact_hashes', 'synthesis_hashes', 'pack_audit_hash', 'handoff_hash'])(
-    'refuses incomplete or inconsistent %s', field => {
-      const path = join(tmpDir, 'pack/audits/freeze-receipt.json');
-      const receipt = JSON.parse(readFileSync(path));
-      if (field === 'duplicate') receipt.synthesis_hashes.push(receipt.synthesis_hashes[0]);
-      else receipt[field] = field.endsWith('hashes') ? [] : '0'.repeat(64);
-      const content = JSON.stringify(receipt);
-      writeFileSync(path, content);
-      const manifest = join(tmpDir, 'pack.manifest.json');
-      writeFileSync(manifest, JSON.stringify({ ...JSON.parse(readFileSync(manifest)),
-        freeze_receipt_sha256: createHash('sha256').update(content).digest('hex') }));
-      expect(verifyPack(tmpDir).pass).toBe(false);
-      expect(runVerify(tmpDir).code).toBe(1);
-    });
+  it.each([
+    'duplicate',
+    'canonical_artifact_hashes',
+    'synthesis_hashes',
+    'pack_audit_hash',
+    'handoff_hash',
+    'missing_pack_audit_hash',
+    'missing_handoff_hash',
+    'compact_pack_audit_hash',
+    'compact_handoff_hash',
+    'verdict_refused',
+    'verdict_missing',
+    'failing_integrity_check',
+  ])('refuses incomplete or inconsistent %s', field => {
+    const path = join(tmpDir, 'pack/audits/freeze-receipt.json');
+    const receipt = JSON.parse(readFileSync(path, 'utf8'));
+    if (field === 'duplicate') receipt.synthesis_hashes.push(receipt.synthesis_hashes[0]);
+    else if (field === 'missing_pack_audit_hash') delete receipt.pack_audit_hash;
+    else if (field === 'missing_handoff_hash') delete receipt.handoff_hash;
+    else if (field === 'compact_pack_audit_hash') {
+      const compact = JSON.stringify(JSON.parse(readFileSync(join(tmpDir, 'pack/audits/pack-audit.json'), 'utf8')));
+      receipt.pack_audit_hash = createHash('sha256').update(compact).digest('hex');
+    } else if (field === 'compact_handoff_hash') {
+      const compact = JSON.stringify(JSON.parse(readFileSync(join(tmpDir, 'pack/handoffs/cowork-handoff.json'), 'utf8')));
+      receipt.handoff_hash = createHash('sha256').update(compact).digest('hex');
+    } else if (field === 'verdict_refused') receipt.verdict = 'refused';
+    else if (field === 'verdict_missing') delete receipt.verdict;
+    else if (field === 'failing_integrity_check') {
+      receipt.integrity_checks = [{ name: 'pack_audit_ready', passed: false, detail: 'failed' }];
+    } else receipt[field] = field.endsWith('hashes') ? [] : '0'.repeat(64);
+    const content = JSON.stringify(receipt);
+    writeFileSync(path, content);
+    const manifest = join(tmpDir, 'pack.manifest.json');
+    writeFileSync(manifest, JSON.stringify({ ...JSON.parse(readFileSync(manifest, 'utf8')),
+      freeze_receipt_sha256: createHash('sha256').update(content).digest('hex') }));
+    expect(verifyPack(tmpDir).pass).toBe(false);
+    expect(runVerify(tmpDir).code).toBe(1);
+  });
+
+  it('FAILs when README.md is missing the blank line before operator notes horizontal rule', () => {
+    const readmePath = join(tmpDir, 'README.md');
+    const readme = readFileSync(readmePath, 'utf8');
+    const corrupted = readme.replace('reading notes.\n\n---', 'reading notes.\n---');
+    expect(corrupted).not.toBe(readme);
+    writeFileSync(readmePath, corrupted, 'utf8');
+    const res = verifyPack(tmpDir);
+    expect(res.pass).toBe(false);
+    expect(res.reason).toContain('README.md');
+  });
+
+  it('PASSes on every published pack in packages/', () => {
+    const pkgsRoot = fileURLToPath(new URL('../packages/', import.meta.url));
+    const dirs = readdirSync(pkgsRoot, { withFileTypes: true }).filter((d) => d.isDirectory());
+    expect(dirs.length).toBeGreaterThanOrEqual(4);
+    for (const d of dirs) {
+      const res = verifyPack(join(pkgsRoot, d.name));
+      expect(res.pass, `${d.name} failed: ${res.reason ?? ''}`).toBe(true);
+    }
+  });
 
   it('PASSes on a valid mock pack', () => {
     expect(verifyPack(tmpDir).pass).toBe(true);

@@ -36,10 +36,11 @@ Half-frozen packs do not get a directory.
     }
   ],
   "totals": {
-    "sections": "integer ≥ 1",
-    "accepted_claims": "integer ≥ 0",
+    "sections": "integer ≥ 1 (= sections.length)",
+    "accepted_claims": "integer ≥ 0 (= sum of sections[].accepted_claims)",
     "dispositioned": "integer ≥ 0",
-    "unresolved_contradictions": "integer ≥ 0"
+    "unresolved_contradictions": "integer ≥ 0",
+    "preserved_contradiction_records": "integer ≥ 0 (optional; omitted when zero)"
   },
   "freeze_receipt_sha256": "64-char hex",
   "operator_notes": "string"
@@ -68,10 +69,11 @@ node scripts/verify-pack.mjs <package-dir> [<package-dir> ...]
 
 ### Steps
 
-1. **Admission contract check** — refuses if any of the 5 required files are missing
-2. **Schema validation** — parses `pack.manifest.json` via Zod; refuses on violation
-3. **Receipt hash check** — computes sha256 of `freeze-receipt.json`, compares to `manifest.freeze_receipt_sha256`
-4. **Artifact re-verification** — parses the freeze receipt and recomputes sha256 of every fingerprinted artifact
+1. **Admission contract check** — refuses if any of the 5 required files are missing or unlisted package files are present outside `pack/`, `synthesis/`, `pack.manifest.json`, `README.md`, and `docs/how-to-read-this.md`
+2. **Schema validation** — parses `pack.manifest.json` via Zod (including cross-checking `totals.sections` and `totals.accepted_claims` against `sections[]`); refuses on violation
+3. **Receipt hash & verdict check** — computes sha256 of `freeze-receipt.json`, compares to `manifest.freeze_receipt_sha256`, and requires `verdict: "frozen"` with no failing `integrity_checks`
+4. **Artifact & audit digest re-verification** — recomputes sha256 of every fingerprinted artifact and published synthesis copy; for non-legacy packs requires complete `pack/` coverage plus non-missing raw-byte `pack_audit_hash` and `handoff_hash`
+5. **README integrity check** — verifies `README.md` matches the deterministic output of `scripts/summarize-pack.mjs`
 
 ### Output
 
@@ -79,7 +81,6 @@ node scripts/verify-pack.mjs <package-dir> [<package-dir> ...]
 PASS  <pack-name>
       sections=N accepted_claims=N artifacts_verified=N
       receipt_sha256=<64-char hex> (<bytes> bytes)
-      WARN  <any soft warnings>
 ```
 
 Or on failure:
@@ -91,9 +92,17 @@ FAIL  <pack-name>
 
 Exit code 0 = all packs PASS. Exit code 1 = any FAIL.
 
-### Soft warnings
+### Historical baseline
 
-`pack/research.yaml` always emits a soft warning. `research-os freeze` fingerprints `research.yaml` before writing `frozen_at` and bumping section statuses — so the receipt hash reflects the pre-freeze state by design. This is expected behavior.
+New packs fingerprint the post-freeze `research.yaml` and all files under `pack/` except `audits/freeze-receipt.json`. The four historical packs pinned in `scripts/legacy-inventory.json` retain their published baselines against drift.
+
+## verify-catalog command
+
+```bash
+node scripts/verify-catalog.mjs
+```
+
+Verifies `catalog.json` matches every published `packages/<name>/pack.manifest.json` (no missing/extra/duplicate entries; topic, `frozen_at`, `link`, and `totals` match).
 
 ## summarize-pack command
 
@@ -114,7 +123,13 @@ Machine-readable index of every admitted pack:
       "name": "string",
       "topic": "string",
       "frozen_at": "ISO 8601 datetime",
-      "totals": { "sections": N, "accepted_claims": N, "dispositioned": N, "unresolved_contradictions": N },
+      "totals": {
+        "sections": N,
+        "accepted_claims": N,
+        "dispositioned": N,
+        "unresolved_contradictions": "N (optional)",
+        "preserved_contradiction_records": "N (optional)"
+      },
       "link": "packages/<name>/"
     }
   ]

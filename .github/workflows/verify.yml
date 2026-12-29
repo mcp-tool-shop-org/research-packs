@@ -3,9 +3,6 @@ name: Verify
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - 'LICENSE'
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -81,6 +78,9 @@ jobs:
 
       - name: Verify all packages
         run: node scripts/verify-pack.mjs packages/*
+
+      - name: Verify catalog
+        run: node scripts/verify-catalog.mjs
 
       - name: Dependency audit
         run: npm audit --audit-level=high
