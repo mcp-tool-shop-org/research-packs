@@ -17,6 +17,7 @@ import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from 'n
 import { join, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseManifest } from './manifest-schema.mjs';
+import { generateReadme } from './summarize-pack.mjs';
 
 // The original four releases predate complete freeze inventories. Anchor
 // their missing bytes to the published checkout, never to a caller's files.
@@ -40,6 +41,12 @@ export const REQUIRED_FILES = [
   'pack.manifest.json',
   'README.md',
 ];
+
+export const ALLOWED_PACKAGE_FILES = new Set([
+  'pack.manifest.json',
+  'README.md',
+  'docs/how-to-read-this.md',
+]);
 
 /**
  * Validates that an artifact path inside `pack/` is strictly relative and cannot traverse upward.
@@ -140,6 +147,24 @@ export function verifyPack(packageDir) {
 
   if (receipt === null || typeof receipt !== 'object' || Array.isArray(receipt)) {
     return { pass: false, reason: 'freeze-receipt.json must be a JSON object', name: packName };
+  }
+  if (receipt.verdict !== 'frozen') {
+    return {
+      pass: false,
+      reason: `freeze-receipt.json verdict must be "frozen" (got ${JSON.stringify(receipt.verdict)})`,
+      name: packName,
+    };
+  }
+  if (receipt.integrity_checks !== undefined) {
+    if (!Array.isArray(receipt.integrity_checks)) {
+      return { pass: false, reason: 'freeze-receipt.json integrity_checks must be an array', name: packName };
+    }
+    for (const check of receipt.integrity_checks) {
+      if (check === null || typeof check !== 'object' || Array.isArray(check) || check.passed !== true) {
+        const checkName = check && typeof check === 'object' && 'name' in check ? String(check.name) : 'unknown';
+        return { pass: false, reason: `Failing integrity check in freeze-receipt.json: ${checkName}`, name: packName };
+      }
+    }
   }
   if (receipt.canonical_artifact_hashes !== undefined && !Array.isArray(receipt.canonical_artifact_hashes)) {
     return { pass: false, reason: 'freeze-receipt.json canonical_artifact_hashes must be an array', name: packName };
@@ -246,6 +271,10 @@ export function verifyPack(packageDir) {
   }
   const orphan = files.find(path => path.startsWith('synthesis/') && !reports.has(path));
   if (orphan) return fail('Unlisted report: ' + orphan);
+  const unlistedRoot = files.find(
+    path => !path.startsWith('pack/') && !path.startsWith('synthesis/') && !ALLOWED_PACKAGE_FILES.has(path),
+  );
+  if (unlistedRoot) return fail('Unlisted package file: ' + unlistedRoot);
   const extra = files.filter(path => path.startsWith('pack/')).map(path => path.slice(5))
     .filter(path => !covered.has(path)).sort();
   if (legacy) {
@@ -256,11 +285,20 @@ export function verifyPack(packageDir) {
   } else {
     if (extra.length) return fail('Unlisted artifact: ' + extra[0]);
     for (const [field, path] of [['pack_audit_hash', 'audits/pack-audit.json'], ['handoff_hash', 'handoffs/cowork-handoff.json']]) {
-      if (receipt[field] !== undefined && (!covered.has(path) ||
-          sha256File(join(packRoot, path)).hash !== receipt[field])) {
+      if (typeof receipt[field] !== 'string' || !/^[a-f0-9]{64}$/.test(receipt[field]) ||
+          !covered.has(path) || sha256File(join(packRoot, path)).hash !== receipt[field]) {
         return fail('Audit digest mismatch: ' + field);
       }
     }
+  }
+
+  const actualReadme = readFileSync(join(dir, 'README.md'), 'utf8').replaceAll('\r\n', '\n');
+  const expectedReadme = generateReadme(
+    parsed.data,
+    readFileSync(join(dir, 'synthesis/final-report.md'), 'utf8'),
+  );
+  if (actualReadme !== expectedReadme) {
+    return fail('README.md does not match deterministic output of summarize-pack.mjs');
   }
 
   return {

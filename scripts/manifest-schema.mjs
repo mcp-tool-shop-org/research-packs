@@ -24,6 +24,22 @@ export const PackManifestSchema = z.object({
   totals: TotalsSchema,
   freeze_receipt_sha256: z.string().regex(/^[a-f0-9]{64}$/, 'Must be a 64-char hex sha256'),
   operator_notes: z.string().default(''),
+}).superRefine((data, ctx) => {
+  if (data.totals.sections !== data.sections.length) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['totals', 'sections'],
+      message: `totals.sections (${data.totals.sections}) must equal sections.length (${data.sections.length})`,
+    });
+  }
+  const sectionAcceptedSum = data.sections.reduce((sum, s) => sum + s.accepted_claims, 0);
+  if (data.totals.accepted_claims !== sectionAcceptedSum) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['totals', 'accepted_claims'],
+      message: `totals.accepted_claims (${data.totals.accepted_claims}) must equal sum of sections[].accepted_claims (${sectionAcceptedSum})`,
+    });
+  }
 });
 
 /** @param {unknown} data @returns {import('zod').SafeParseReturnType<unknown, import('zod').infer<typeof PackManifestSchema>>} */

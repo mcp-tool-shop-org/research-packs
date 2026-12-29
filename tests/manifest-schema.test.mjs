@@ -25,13 +25,33 @@ describe('PackManifestSchema', () => {
   });
 
   it('accepts warn gate verdict', () => {
-    const m = { ...VALID_MANIFEST, sections: [{ id: '01', accepted_claims: 3, gate: 'warn', synthesis_eligible: true }] };
+    const m = {
+      ...VALID_MANIFEST,
+      sections: [{ id: '01', accepted_claims: 3, gate: 'warn', synthesis_eligible: true }],
+      totals: { ...VALID_MANIFEST.totals, accepted_claims: 3 },
+    };
     expect(parseManifest(m).success).toBe(true);
   });
 
   it('accepts pass_with_waiver gate verdict', () => {
-    const m = { ...VALID_MANIFEST, sections: [{ id: '01', accepted_claims: 3, gate: 'pass_with_waiver', synthesis_eligible: true }] };
+    const m = {
+      ...VALID_MANIFEST,
+      sections: [{ id: '01', accepted_claims: 3, gate: 'pass_with_waiver', synthesis_eligible: true }],
+      totals: { ...VALID_MANIFEST.totals, accepted_claims: 3 },
+    };
     expect(parseManifest(m).success).toBe(true);
+  });
+
+  it('rejects totals.sections mismatching sections.length', () => {
+    const m = { ...VALID_MANIFEST, totals: { ...VALID_MANIFEST.totals, sections: 2 } };
+    const res = parseManifest(m);
+    expect(res.success).toBe(false);
+  });
+
+  it('rejects totals.accepted_claims mismatching sum of sections[].accepted_claims', () => {
+    const m = { ...VALID_MANIFEST, totals: { ...VALID_MANIFEST.totals, accepted_claims: 99 } };
+    const res = parseManifest(m);
+    expect(res.success).toBe(false);
   });
 
   it('rejects missing name', () => {

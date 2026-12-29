@@ -1,25 +1,32 @@
 # research-packs: how it works
 
-Mapped at 2026-12-29 from commit 41681b8 by Atlas 1.28.0.
+Mapped at 2026-12-29 from commit 43e8404 by Atlas 1.28.0.
 
 ## What this is
 
-7 parts, mostly JSON data (1167 files) and Markdown (431); code in HTML (174), JavaScript (10), CSS (2), TypeScript (2) and Astro (1). Work enters through 3 doors; the busiest is Verify, which reaches 2 parts. It deploys a site to GitHub Pages.
+7 parts, mostly JSON data (1167 files) and Markdown (431); code in HTML (174), JavaScript (12), CSS (2), TypeScript (2) and Astro (1). Work enters through 3 doors; the busiest is Verify, which reaches 2 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-08 (880e011)
+## What changed since 2026-12-29 (41681b8)
 
-- scripts/legacy-inventory.json is now read by scripts/verify-pack.mjs.
-- 2 files added and 11 changed content, across 5 parts.
+- Verify's push trigger no longer names `**/*.md` and `LICENSE`.
+- Verify now also runs scripts/verify-catalog.mjs and tests/verify-catalog.test.mjs.
+- .github/workflows/verify.yml is now read by tests/verify-catalog.test.mjs.
+- catalog.json is now also read by scripts/verify-catalog.mjs.
+- packages/ is now read by scripts/verify-catalog.mjs and tests/verify-pack.test.mjs.
+- In scripts/verify-pack.mjs, `verifyPack` gained a step, `generateReadme`, after `parseManifest`.
+- 2 files added and 13 changed content, across 7 parts.
 
 ## What comes in
 
-1. **Verify.** On a pull request to main; on a push to main except when only **/*.md or LICENSE change; or by hand. Runs scripts/verify-pack.mjs, tests/fuzz.test.js, tests/manifest-schema.test.mjs and 2 more.
+1. **Verify.** On a pull request to main; on a push to main; or by hand. Runs scripts/verify-catalog.mjs, scripts/verify-pack.mjs, tests/fuzz.test.js and 4 more.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 21 * * 5`), Friday at 21:41 UTC; or by hand. Runs no file this map can see.
 
 ## What happens through Verify
 
-1. The workflow runs scripts/verify-pack.mjs in scripts and 4 files in tests.
+1. The workflow runs scripts/verify-catalog.mjs and scripts/verify-pack.mjs in scripts and 5 files in tests.
+   1. Inside scripts/verify-catalog.mjs, `verifyCatalog` does, in order: `parseCatalog` and `parseManifest`.
+   2. Inside scripts/verify-pack.mjs, `verifyPack` does, in order: `parseManifest` and `generateReadme`.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -64,14 +71,14 @@ People write .github/, docs/, the repository root and site/. Nothing in this rep
 
 ## Where to start
 
-.github/workflows/verify.yml → scripts/verify-pack.mjs → scripts/manifest-schema.mjs
+.github/workflows/verify.yml → scripts/verify-catalog.mjs → scripts/manifest-schema.mjs
 
 Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 
 - 1 read uses a path built at run time and is not named here.
-- 1 write and 15 reads go to a path their caller passes, not to this repository.
+- 1 write and 24 reads go to a path their caller passes, not to this repository.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

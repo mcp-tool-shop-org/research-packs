@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { generateReadme } from '../../scripts/summarize-pack.mjs';
 
 function sha256(content) {
   const buf = typeof content === 'string' ? Buffer.from(content, 'utf8') : content;
@@ -40,6 +41,24 @@ export function buildMockPack(dir) {
   const gatesYaml = 'min_sources: 4\n';
   canonicalFiles['sections/01-intro/gates.yaml'] = write(join(dir, 'pack/sections/01-intro/gates.yaml'), gatesYaml);
 
+  // Pretty-printed JSON audit and handoff artifacts (raw bytes hashed)
+  const packAuditJson = JSON.stringify(
+    { pack_id: 'mock0001', verdict: 'ready_for_synthesis', synthesis_allowed: true },
+    null,
+    2,
+  ) + '\n';
+  canonicalFiles['audits/pack-audit.json'] = write(join(dir, 'pack/audits/pack-audit.json'), packAuditJson);
+
+  const handoffJson = JSON.stringify(
+    { pack_id: 'mock0001', mode: 'synthesis_ready', synthesis_allowed: true },
+    null,
+    2,
+  ) + '\n';
+  canonicalFiles['handoffs/cowork-handoff.json'] = write(join(dir, 'pack/handoffs/cowork-handoff.json'), handoffJson);
+
+  const receiptMd = '# Freeze Receipt: mock\n\n**Verdict:** [FROZEN]\n';
+  canonicalFiles['audits/freeze-receipt.md'] = write(join(dir, 'pack/audits/freeze-receipt.md'), receiptMd);
+
   // Synthesis files (fingerprinted in synthesis_hashes, live inside pack/synthesis/)
   const finalReport = '# Final Report\n\n## Summary\n\nThis is a mock final report for testing.\n\nKey finding: everything works.\n\n## Body\n\nMock body.\n';
   const decisionBrief = '# Decision Brief\n\nNo waivers active.\n';
@@ -59,8 +78,13 @@ export function buildMockPack(dir) {
     pack_topic: 'mock',
     frozen_at: '2026-01-01T00:00:00.000Z',
     verdict: 'frozen',
+    pack_audit_hash: canonicalFiles['audits/pack-audit.json'].hash,
+    handoff_hash: canonicalFiles['handoffs/cowork-handoff.json'].hash,
     canonical_artifact_hashes: [
       { path: 'research.yaml', sha256: canonicalFiles['research.yaml'].hash, bytes: canonicalFiles['research.yaml'].bytes },
+      { path: 'audits/pack-audit.json', sha256: canonicalFiles['audits/pack-audit.json'].hash, bytes: canonicalFiles['audits/pack-audit.json'].bytes },
+      { path: 'audits/freeze-receipt.md', sha256: canonicalFiles['audits/freeze-receipt.md'].hash, bytes: canonicalFiles['audits/freeze-receipt.md'].bytes },
+      { path: 'handoffs/cowork-handoff.json', sha256: canonicalFiles['handoffs/cowork-handoff.json'].hash, bytes: canonicalFiles['handoffs/cowork-handoff.json'].bytes },
       { path: 'sections/01-intro/claims.jsonl', sha256: canonicalFiles['sections/01-intro/claims.jsonl'].hash, bytes: canonicalFiles['sections/01-intro/claims.jsonl'].bytes },
       { path: 'sections/01-intro/sources.jsonl', sha256: canonicalFiles['sections/01-intro/sources.jsonl'].hash, bytes: canonicalFiles['sections/01-intro/sources.jsonl'].bytes },
       { path: 'sections/01-intro/claim-reviews.jsonl', sha256: canonicalFiles['sections/01-intro/claim-reviews.jsonl'].hash, bytes: canonicalFiles['sections/01-intro/claim-reviews.jsonl'].bytes },
@@ -72,6 +96,10 @@ export function buildMockPack(dir) {
       { path: 'synthesis/cross-section-map.json', sha256: canonicalFiles['synthesis/cross-section-map.json'].hash, bytes: canonicalFiles['synthesis/cross-section-map.json'].bytes },
       { path: 'synthesis/cross-section-map.md', sha256: canonicalFiles['synthesis/cross-section-map.md'].hash, bytes: canonicalFiles['synthesis/cross-section-map.md'].bytes },
       { path: 'synthesis/working-report.md', sha256: canonicalFiles['synthesis/working-report.md'].hash, bytes: canonicalFiles['synthesis/working-report.md'].bytes },
+    ],
+    integrity_checks: [
+      { name: 'pack_audit_ready', passed: true, detail: 'pack-audit verdict=ready_for_synthesis' },
+      { name: 'handoff_synthesis_ready', passed: true, detail: 'cowork-handoff mode=synthesis_ready' },
     ],
   };
 
@@ -85,17 +113,14 @@ export function buildMockPack(dir) {
   write(join(dir, 'synthesis/cross-section-map.md'), crossSectionMapMd);
   write(join(dir, 'synthesis/working-report.md'), workingReport);
 
-  // Write README.md (Lane 1)
-  write(join(dir, 'README.md'), '# mock-pack\n\nMock pack for testing.\n');
-
   // Write pack.manifest.json with correct freeze_receipt_sha256
   const manifest = {
     name: 'mock-pack',
     topic: 'A mock research topic for testing purposes',
     frozen_at: '2026-01-01T00:00:00.000Z',
-    research_os_version: '0.1.0',
+    research_os_version: '0.16.0',
     sections: [
-      { id: '01-intro', accepted_claims: 5, gate: 'pass', synthesis_eligible: true },
+      { id: '01-intro', accepted_claims: 5, gate: 'pass_with_waiver', synthesis_eligible: true },
       { id: '02-methods', accepted_claims: 3, gate: 'warn', synthesis_eligible: true },
     ],
     totals: { sections: 2, accepted_claims: 8, dispositioned: 1, unresolved_contradictions: 0 },
@@ -103,6 +128,12 @@ export function buildMockPack(dir) {
     operator_notes: 'This is a test fixture.',
   };
   write(join(dir, 'pack.manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+
+  // Write README.md derived deterministically via summarize-pack.mjs
+  write(join(dir, 'README.md'), generateReadme(manifest, finalReport));
+
+  // Write allowed docs/how-to-read-this.md
+  write(join(dir, 'docs/how-to-read-this.md'), '# How to read: mock-pack\n');
 
   return { receiptHash, receiptBytes };
 }

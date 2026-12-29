@@ -72,10 +72,11 @@ Before adding a package directory:
 | `frozen_at` | ISO-8601 string | yes | Freeze timestamp from `research.yaml` |
 | `research_os_version` | string | yes | Version of research-os used to produce the pack |
 | `sections` | array | yes | Per-section summary (see below) |
-| `totals.sections` | number | yes | Total section count |
-| `totals.accepted_claims` | number | yes | Total accepted claims across all sections |
+| `totals.sections` | number | yes | Total section count — must equal `sections.length` |
+| `totals.accepted_claims` | number | yes | Total accepted claims across all sections — must equal sum of `sections[].accepted_claims` |
 | `totals.dispositioned` | number | yes | Total dispositioned (excluded but not rejected) claims |
 | `totals.unresolved_contradictions` | number | yes | Unresolved cross-section contradictions at freeze |
+| `totals.preserved_contradiction_records` | number | no | Preserved/resolved contradiction records closed in the resolution ledger (omitted when zero) |
 | `freeze_receipt_sha256` | string | yes | sha256 of `pack/audits/freeze-receipt.json`. `verify-pack.mjs` checks this matches actual file |
 | `operator_notes` | string | no | Free-text notes from the pack operator |
 
@@ -108,7 +109,7 @@ The monorepo serves three distinct audiences simultaneously. Every package direc
 
 **Entry point:** `packages/<name>/pack/`
 
-**Verification scope.** The verifier checks the freeze receipt, fingerprinted bytes and published synthesis copies. New packs must fingerprint all files under `pack/` except the receipt itself. Include the final frozen configuration. When present, audit and handoff hashes must match the corresponding JSON files.
+**Verification scope.** The verifier checks the freeze receipt (`verdict: "frozen"` with no failing `integrity_checks`), manifest totals cross-checks, fingerprinted bytes, published synthesis copies, deterministic `README.md` derivation (`summarize-pack.mjs`), and package file allowlist (`pack.manifest.json`, `README.md`, `docs/how-to-read-this.md`, `pack/**`, `synthesis/**`). New packs must fingerprint all files under `pack/` except `audits/freeze-receipt.json` itself (including `audits/freeze-receipt.md` and the final frozen `research.yaml`), and must carry non-missing `pack_audit_hash` and `handoff_hash` digests matching the raw on-disk bytes of `pack/audits/pack-audit.json` and `pack/handoffs/cowork-handoff.json`. `scripts/verify-catalog.mjs` enforces that `catalog.json` matches every published `packages/<name>/pack.manifest.json`.
 
 The four historical packs at commit `41681b8` recorded pre-freeze configuration hashes and omitted supporting files. For those exact receipts, `scripts/legacy-inventory.json` pins the published configuration and the SHA-256 of the JSON array of supplemental [relative path, file digest] pairs sorted by path. The self-dogfood report has a CRLF internal copy and an LF publication. These checks detect drift from the published checkout. They cannot establish the original provenance of unrecorded files. Review changes to this baseline independently.
 
