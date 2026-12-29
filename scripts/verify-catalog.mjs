@@ -6,10 +6,11 @@
  * Usage: node scripts/verify-catalog.mjs [repo-root]
  */
 
-import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCatalog, parseManifest } from './manifest-schema.mjs';
+import { isMainModule } from './is-main.mjs';
 
 const DEFAULT_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 
@@ -34,7 +35,9 @@ export function verifyCatalog(repoRoot = DEFAULT_ROOT) {
 
   const parsedCatalog = parseCatalog(rawCatalog);
   if (!parsedCatalog.success) {
-    const issues = parsedCatalog.error.issues.map((i) => `catalog.json ${i.path.join('.')}: ${i.message}`);
+    const issues = parsedCatalog.error.issues.map((i) =>
+      i.path.length > 0 ? `catalog.json ${i.path.join('.')}: ${i.message}` : `catalog.json: ${i.message}`,
+    );
     return { pass: false, errors: issues, packCount: 0 };
   }
 
@@ -98,7 +101,9 @@ export function verifyCatalog(repoRoot = DEFAULT_ROOT) {
 
     const parsedManifest = parseManifest(rawManifest);
     if (!parsedManifest.success) {
-      const issues = parsedManifest.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
+      const issues = parsedManifest.error.issues
+        .map((i) => (i.path.length > 0 ? `${i.path.join('.')}: ${i.message}` : i.message))
+        .join('; ');
       errors.push(`packages/${dirName}/pack.manifest.json schema violation: ${issues}`);
       continue;
     }
@@ -154,17 +159,22 @@ export function verifyCatalog(repoRoot = DEFAULT_ROOT) {
   };
 }
 
-function isMainModule() {
-  if (!process.argv[1]) return false;
-  try {
-    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
-  } catch {
-    return false;
-  }
-}
+const USAGE = [
+  'Usage: node scripts/verify-catalog.mjs [repo-root]',
+  '',
+  'Verifies catalog.json stays consistent with every packages/<name>/pack.manifest.json.',
+  '',
+  'Options:',
+  '  -h, --help  Show this help message and exit 0',
+].join('\n');
 
-if (isMainModule()) {
-  const rootArg = process.argv[2] ?? DEFAULT_ROOT;
+if (isMainModule(import.meta.url)) {
+  const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(USAGE);
+    process.exit(0);
+  }
+  const rootArg = args[0] ?? DEFAULT_ROOT;
   const result = verifyCatalog(rootArg);
   if (result.pass) {
     console.log(`PASS  catalog.json (${result.packCount} packs)`);

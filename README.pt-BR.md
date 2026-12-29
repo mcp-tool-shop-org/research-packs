@@ -51,7 +51,10 @@ Os diretórios `docs/` e `catalog.json` são a interface para a avaliação do m
 
 | Pacote | Tópico | Congelado | Alegações aceitas |
 |---------|-------|--------|-----------------|
+| [comfyui-workflow-durability](packages/comfyui-workflow-durability/) | Durabilidade de workflows ComfyUI | 2026-05-09 | 302 |
 | [research-os-self-dogfood](packages/research-os-self-dogfood/) | Estrutura do pacote research-os | 2026-05-08 | 296 |
+| [xrpl-creator-token-durability](packages/xrpl-creator-token-durability/) | Durabilidade de creator-tokens XRPL | 2026-05-10 | 251 |
+| [godot-export-runtime-durability](packages/godot-export-runtime-durability/) | Durabilidade de builds de jogos narrativos Godot | 2026-05-10 | 276 |
 
 ---
 

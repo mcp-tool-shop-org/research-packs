@@ -42,7 +42,7 @@ export const PackManifestSchema = z.object({
   }
 });
 
-/** @param {unknown} data @returns {import('zod').SafeParseReturnType<unknown, import('zod').infer<typeof PackManifestSchema>>} */
+/** @param {unknown} data @returns {import('zod').ZodSafeParseResult<import('zod').infer<typeof PackManifestSchema>>} */
 export function parseManifest(data) {
   return PackManifestSchema.safeParse(data);
 }
@@ -67,7 +67,7 @@ export const CatalogSchema = z.object({
   packs: z.array(CatalogEntrySchema).min(1),
 });
 
-/** @param {unknown} data @returns {import('zod').SafeParseReturnType<unknown, import('zod').infer<typeof CatalogSchema>>} */
+/** @param {unknown} data @returns {import('zod').ZodSafeParseResult<import('zod').infer<typeof CatalogSchema>>} */
 export function parseCatalog(data) {
   return CatalogSchema.safeParse(data);
 }

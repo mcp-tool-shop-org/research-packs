@@ -7,12 +7,17 @@
     "test": "vitest run",
     "verify": "node scripts/verify-pack.mjs packages/* && node scripts/verify-catalog.mjs",
     "verify:catalog": "node scripts/verify-catalog.mjs",
-    "lint": "node -e \"import('node:fs').then(async fs => { const { execFileSync } = await import('node:child_process'); const { join } = await import('node:path'); for (const dir of ['scripts', 'tests']) for (const f of fs.readdirSync(dir)) if (/\\.(m?js)$/.test(f)) execFileSync(process.execPath, ['--check', join(dir, f)], { stdio: 'inherit' }); })\""
+    "typecheck": "tsc --noEmit",
+    "lint": "node -e \"import('node:fs').then(async fs => { const { execFileSync } = await import('node:child_process'); const { join } = await import('node:path'); const walk = dir => { for (const entry of fs.readdirSync(dir, { withFileTypes: true })) { const full = join(dir, entry.name); if (entry.isDirectory()) walk(full); else if (/\\.(m?js)$/.test(entry.name)) execFileSync(process.execPath, ['--check', full], { stdio: 'inherit' }); } }; for (const dir of ['scripts', 'tests']) walk(dir); })\" && eslint ."
   },
   "devDependencies": {
+    "@eslint/js": "^9.25.0",
     "@types/node": "^22.0.0",
     "@vitest/coverage-v8": "^5.1.0",
+    "eslint": "^9.25.0",
     "fast-check": "^4.11.0",
+    "globals": "^16.0.0",
+    "typescript": "^5.8.3",
     "vitest": "^5.1.0",
     "zod": "^4.6.7"
   },

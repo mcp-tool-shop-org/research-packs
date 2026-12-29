@@ -7,7 +7,7 @@ sidebar:
 
 **research-packs** is a public archive monorepo where every frozen [`research-os`](https://github.com/mcp-tool-shop-org/research-os) pack lives as a versioned package. Every pack carries its full evidence base — source cards, claim ledgers, adversarial review history, contradiction resolutions, gate results, and a sha256 freeze receipt that fingerprints every canonical artifact.
 
-This handbook covers three things:
+This handbook covers four things:
 
 1. **[Getting Started](./getting-started/)** — clone, install, verify your first pack
 2. **[Reading Packs](./reading-packs/)** — how to navigate the three lanes of a pack

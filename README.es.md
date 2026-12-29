@@ -50,7 +50,10 @@ Los directorios `docs/` y `catalog.json` son la superficie para la evaluación d
 
 | Paquete | Tema | Congelado | Afirmaciones aceptadas |
 |---------|-------|--------|-----------------|
+| [comfyui-workflow-durability](packages/comfyui-workflow-durability/) | Durabilidad de flujos de trabajo ComfyUI | 2026-05-09 | 302 |
 | [research-os-self-dogfood](packages/research-os-self-dogfood/) | Estructura del paquete de `research-os` | 2026-05-08 | 296 |
+| [xrpl-creator-token-durability](packages/xrpl-creator-token-durability/) | Durabilidad de tokens de creador en XRPL | 2026-05-10 | 251 |
+| [godot-export-runtime-durability](packages/godot-export-runtime-durability/) | Durabilidad de compilaciones de juegos narrativos en Godot | 2026-05-10 | 276 |
 
 ---
 

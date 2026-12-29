@@ -51,7 +51,10 @@ Le cartelle `docs/` e il file `catalog.json` sono la base per la valutazione del
 
 | Pacchetto | Argomento | "Congelato" | Affermazioni accettate |
 |---------|-------|--------|-----------------|
+| [comfyui-workflow-durability](packages/comfyui-workflow-durability/) | Durabilità dei workflow ComfyUI | 2026-05-09 | 302 |
 | [research-os-self-dogfood](packages/research-os-self-dogfood/) | Struttura del pacchetto research-os | 2026-05-08 | 296 |
+| [xrpl-creator-token-durability](packages/xrpl-creator-token-durability/) | Durabilità dei creator-token XRPL | 2026-05-10 | 251 |
+| [godot-export-runtime-durability](packages/godot-export-runtime-durability/) | Durabilità delle build di giochi narrativi Godot | 2026-05-10 | 276 |
 
 ---
 

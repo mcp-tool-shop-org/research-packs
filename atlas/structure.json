@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "581d278b4449324b62a6c255c72e1fea88786cd260aa2aaa0282fa48eb8f1cff",
+          "hash": "2db445d483a89de103a5c2b4390c13cff775b4d63657a8b31b0b7abf5a88ee6b",
           "path": ".github/dependabot.yml"
         },
         {
@@ -21,7 +21,7 @@
           "path": ".github/workflows/scorecard.yml"
         },
         {
-          "hash": "41d105ad764057970e58c83aefba4786d337237c253e5fa7832529b297e5f454",
+          "hash": "cac620851c6b96f4d0de357b58cfaab6b63251d5723effaae6fd6e41bfddb702",
           "path": ".github/workflows/verify.yml"
         }
       ],
@@ -44,7 +44,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "de4de6f27a3332ff76f2f78055c2969b19460069b4883664826fbb6123bcac32",
+          "hash": "a9f051a10ad99d0ec5872e8aab8b0ca1b57660a40cb1fa12c0146806f941796a",
           "path": "docs/artifact-contract.md"
         },
         {
@@ -52,11 +52,11 @@
           "path": "docs/how-to-read-a-pack.md"
         },
         {
-          "hash": "e5d0da6739400006b1c7cb980d0a752ac5098a8cae488cd425195e8db5cd0cdd",
+          "hash": "1bc129ece411b90095b8db321196874c2da84cc1a58e124321bcffab90c7cea1",
           "path": "docs/operator-playbook.md"
         },
         {
-          "hash": "6188bde105721bc1b2cbed3d7cf18e056337c3d8cb8a7b4ca4c481eb740b7640",
+          "hash": "4d204e2c62a87da4a64a22e803cc31f91797f68e5850939453e8e56fbf194e63",
           "path": "docs/source-quality-notes.md"
         }
       ],
@@ -83,7 +83,7 @@
           "path": "packages/comfyui-workflow-durability/README.md"
         },
         {
-          "hash": "9d532a3faac67fee5dd3dbea42abfb554cc2d98f398f62621e1c4cc894bb0da1",
+          "hash": "cb3cb5082159eb62f2bd15a232842a7f4b1599e4fee576d4242ba73437cedaca",
           "path": "packages/comfyui-workflow-durability/docs/how-to-read-this.md"
         },
         {
@@ -1819,7 +1819,7 @@
           "path": "packages/godot-export-runtime-durability/README.md"
         },
         {
-          "hash": "e32810feca4ea36956b28a944a2948370a2951bce5e98d935d7e72fe0e384cea",
+          "hash": "9896c55b096cb6c1d3868e132ed2132c51388265dd664db60cb6420bb6102120",
           "path": "packages/godot-export-runtime-durability/docs/how-to-read-this.md"
         },
         {
@@ -3563,7 +3563,7 @@
           "path": "packages/research-os-self-dogfood/README.md"
         },
         {
-          "hash": "3d97348d9957e81bcd2e5bdfdce7466fae2f5cb8068ba6dbf2223120ddb9f62c",
+          "hash": "fe2cbaa7963b8b4ffd7b0f12020ace8bfb5549247c4f29ecbce6d37ee548bc0c",
           "path": "packages/research-os-self-dogfood/docs/how-to-read-this.md"
         },
         {
@@ -5615,7 +5615,7 @@
           "path": "packages/xrpl-creator-token-durability/README.md"
         },
         {
-          "hash": "ce9e3442cf967cf46069b088f5435eb627b4de892680f9f4b60a86dd4736d74e",
+          "hash": "b1fb43f6b55a59e648a27a7f694c2b0c0beb18e59a281720ada55e3f29c629db",
           "path": "packages/xrpl-creator-token-durability/docs/how-to-read-this.md"
         },
         {
@@ -7538,35 +7538,35 @@
           "path": "LICENSE"
         },
         {
-          "hash": "d91bfe66ed6102c4ec5d29677b0c9c70e53881ca34c0e848280eb120193f1269",
+          "hash": "cdb753f09e56d5d2b5d7b3ae5b4f4f4b40462d711301c0015c5b46fcef557e1e",
           "path": "README.es.md"
         },
         {
-          "hash": "ab21ee5b2082d92cfc20da67e75dd810af4f89582bd412651ae8e0e55e9d8caa",
+          "hash": "1d5b5ed170321770f9907883caef011112a057a9ff37bb18d1c8314ced47de8e",
           "path": "README.fr.md"
         },
         {
-          "hash": "9fdc3e8eeba138e2a5c057bc0b45d2fda98674dc3a23d2a6a40489c2ce0373b8",
+          "hash": "1e4468727ca1aa0351ae14da562a74a756cb7a8b2ed25fc24c3525f897fff0c3",
           "path": "README.hi.md"
         },
         {
-          "hash": "67292fa484c763310f0a2f97a083941e6cbe99b0b0db72ca00086373b29395f1",
+          "hash": "7d15c5cb8d67ed79fb524592dc7d3f90b81940e16232bf2c1364931c344a1cbd",
           "path": "README.it.md"
         },
         {
-          "hash": "388f4989630cb5cff67e978bd2c15114bb1c4c402db373e6e9d511d3530a8596",
+          "hash": "82d3f0921038c941cd18a12eac914b503c0fb5e5ae0afa0338277619e889d3ae",
           "path": "README.ja.md"
         },
         {
-          "hash": "728e194d2255d0d4163c5ad2585c346822db238703ad2266b50eb0bec70cc719",
+          "hash": "001719eb79df1820c41491a658e8e25e3923800a7d126c0ff8f03e29cd22e564",
           "path": "README.md"
         },
         {
-          "hash": "c4d49c625f90bc015fd3ea75715f6b3f0b3636139fadfc5914ade236488cda0d",
+          "hash": "0085977b40f85fff5db923817c5398f03806b9554503d690e424ea4e9673b47e",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "2247efd4f89ffbae36682f6b41ca77c9183e98b4feaa4482c4e5b0c9258961fe",
+          "hash": "d45a0e27804d31497f7310b7c5c63812bb020c118b2c57cdce16c104e53895d7",
           "path": "README.zh.md"
         },
         {
@@ -7578,7 +7578,7 @@
           "path": "SECURITY.md"
         },
         {
-          "hash": "280cd2f38480448862f27b48e4d688dac797fe49281c26e0c7644c5a67d4a865",
+          "hash": "e0cf5cad1f3a138b7cbd25d9d6a32c56d5bf8f28e8e0aa92178adb3b2fd3fab5",
           "path": "SHIP_GATE.md"
         },
         {
@@ -7590,12 +7590,56 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "5f214b26be3b5c2e8674e19b09e29a82c5324aa60f0ae616141d6b832590583e",
+          "hash": "e3ab01ddafe75d11033e4d045f172b0f82ed26b6df1dd81c188699cf0c947413",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40eslint/js",
+              "specifier": "@eslint/js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/globals",
+              "specifier": "globals",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40eslint/js"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/globals"
+            }
+          ],
+          "path": "eslint.config.mjs"
+        },
+        {
+          "hash": "5178c6e8ab480bcd2c765cfc9b5575fb49128391450dd3a85de48b99859c5cd5",
           "path": "package-lock.json"
         },
         {
-          "hash": "999356b4180eb9dd359a905c876a705944690fe2447cfde971d65c40ee93f067",
+          "hash": "a36376b25e557f57302018e40aa4f7d1e113f3cc693684c07718eacc64f57d82",
           "path": "package.json"
+        },
+        {
+          "hash": "3ad2627e4d895b19b97e0225aebdb68e8abf2b0833793824ac635d26ba7edb33",
+          "path": "tsconfig.json"
         }
       ],
       "globs": [
@@ -7618,6 +7662,20 @@
       "externals": 0,
       "files": [
         {
+          "exports": [
+            "isMainModule"
+          ],
+          "failurePaths": [
+            {
+              "in": "isMainModule",
+              "kind": "catch",
+              "line": 13
+            }
+          ],
+          "hash": "98522a078e6a729a03508e4ec8d48e3d9df163f9f8483a9cb78bc46fdfb921da",
+          "path": "scripts/is-main.mjs"
+        },
+        {
           "hash": "a28e06840d6823c9b1d27853c9a2b9d0f9d069a7a40a14b17026ffc723cc6b2a",
           "path": "scripts/legacy-inventory.json"
         },
@@ -7626,7 +7684,7 @@
             "parseCatalog",
             "parseManifest"
           ],
-          "hash": "321bf4d8305ff51259306a038429a647eefc570890a6c89a4d34867c24571dec",
+          "hash": "cb1d90c1c111d11bbf8c0916c93e37f5139bc103b2382a53f66f32d51577a158",
           "importNames": [
             {
               "form": "import",
@@ -7673,21 +7731,17 @@
               "line": 41
             },
             {
-              "in": "isMainModule",
               "kind": "catch",
-              "line": 97
+              "line": 131
             },
             {
               "kind": "catch",
-              "line": 127
-            },
-            {
-              "kind": "catch",
-              "line": 135
+              "line": 139
             }
           ],
-          "hash": "77c2e5ffc785f51c8e74363b3fa09ddb3115ba6bacd4cef6d89162321fdd1189",
+          "hash": "eb0957df7f128c4e03d89642cc267a9bbb08cae43efaa9aa48015fc67cf35faf",
           "importsFiles": [
+            "scripts/is-main.mjs",
             "scripts/manifest-schema.mjs"
           ],
           "path": "scripts/summarize-pack.mjs",
@@ -7719,21 +7773,17 @@
             {
               "in": "verifyCatalog",
               "kind": "catch",
-              "line": 31
+              "line": 32
             },
             {
               "in": "verifyCatalog",
               "kind": "catch",
-              "line": 94
-            },
-            {
-              "in": "isMainModule",
-              "kind": "catch",
-              "line": 161
+              "line": 97
             }
           ],
-          "hash": "cf2999ec4f1da1472a46db5f60a86a0cd5c23fe96f7d5ab2e680f9345f01d925",
+          "hash": "9e5a9e73328be432b43343338faf3dc27c869f6f0eadb091d9fd953291177c21",
           "importsFiles": [
+            "scripts/is-main.mjs",
             "scripts/manifest-schema.mjs"
           ],
           "path": "scripts/verify-catalog.mjs",
@@ -7741,14 +7791,14 @@
             {
               "calls": [
                 {
-                  "line": 35,
+                  "line": 36,
                   "name": "parseCatalog",
                   "target": {
                     "file": "scripts/manifest-schema.mjs"
                   }
                 },
                 {
-                  "line": 99,
+                  "line": 102,
                   "name": "parseManifest",
                   "target": {
                     "file": "scripts/manifest-schema.mjs"
@@ -7773,55 +7823,51 @@
             {
               "in": "inventory",
               "kind": "throw",
-              "line": 32
+              "line": 35
             },
             {
               "in": "isRegularFile",
               "kind": "catch",
-              "line": 68
+              "line": 71
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 95
+              "line": 98
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 102
+              "line": 105
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 118
+              "line": 121
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 144
+              "line": 149
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 188
+              "line": 193
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 227
-            },
-            {
-              "in": "isMainModule",
-              "kind": "catch",
-              "line": 322
+              "line": 231
             },
             {
               "kind": "catch",
-              "line": 345
+              "line": 363
             }
           ],
-          "hash": "97191131b80289ecca44a3b57d123c4c21563332ca65d1569842b55083b19cbb",
+          "hash": "9eb7ed9442908afc2c83025d08bcf6dded5ffd5f88ae18ffba5afd5038f27db1",
           "importsFiles": [
+            "scripts/is-main.mjs",
             "scripts/manifest-schema.mjs",
             "scripts/summarize-pack.mjs"
           ],
@@ -7830,7 +7876,7 @@
             {
               "calls": [
                 {
-                  "line": 121,
+                  "line": 124,
                   "name": "parseManifest",
                   "target": {
                     "file": "scripts/manifest-schema.mjs"
@@ -7846,7 +7892,7 @@
                       }
                     }
                   ],
-                  "line": 296,
+                  "line": 310,
                   "name": "generateReadme",
                   "target": {
                     "file": "scripts/summarize-pack.mjs"
@@ -7882,7 +7928,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 6,
+      "testedBy": 7,
       "unresolvedSites": 0
     },
     {
@@ -7894,7 +7940,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "4a389b150546bfcd9a74501e4554e8b2ae36e4b2b990a43f9c876a31fe4ffd90",
+          "hash": "306e9e0f35b06105b1eedca66b4f630410090f4d5d4fb602f1b64bbbed88a6d3",
           "importNames": [
             {
               "form": "import",
@@ -7950,7 +7996,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "a0a6504e974d462797e200982ebcce6432e06f4c444e8da737d03b66c5dfcfa5",
+          "hash": "4b31e96c96e67dd222cf550e2c36dcd7c2e136ce241c6e671d2c2f77a914336d",
           "importNames": [
             {
               "form": "import",
@@ -7990,16 +8036,80 @@
           "path": "site/check-a11y.mjs"
         },
         {
-          "hash": "6a27ec7e581005dc148e08fa6e998d607f0d282223eb660b324f90fcc5152c1e",
+          "hash": "8fe7c541f7961c451efa60a154f3d2d3954d3b200bf8f3f6169c4d5785e652e1",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "73cb999d50dd4535d2f260eaa474d2535a5d6c3d33a5ebc817ebd9b3b995fb2f",
+          "hash": "788eb9aa32749f2c29b40ca60bf9427859a06d77f12ce22e712d9971dddced4d",
           "path": "site/package.json"
         },
         {
           "hash": "777b019ca58bf6e5925ee39d40e7ea323d353514000f2d0eda75d032fa766495",
           "path": "site/src/assets/logo.png"
+        },
+        {
+          "hash": "e40cec6485276c79c6a9423dcf45a51d1e2274b6b5a307c9e75445c3d7eb585b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/MarkdownContent.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "wrapAccessibleTablesHtml"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/accessible-tables",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/components/MarkdownContent.astro"
+        },
+        {
+          "hash": "162d4923bfef0a7becac195418ada3878b4865cd056379cae5b3e90323ff6d85",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/Search.astro",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/components/Search.astro"
         },
         {
           "constantOnly": true,
@@ -8039,23 +8149,23 @@
           "path": "site/src/content.config.ts"
         },
         {
-          "hash": "6b248e36bf1c587dd06a3bfcbcb789012e195c4c52501cdb2fb3c750a306544d",
+          "hash": "d9d1dd24c28b45720f45434a8a181f6392d9d88dc2326e7387612e661e553db8",
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
-          "hash": "b418a281685b3ac8fe37a3f8ed9dcd4c385dc09b4a1b8a5480f4cd515a8086dc",
+          "hash": "502c778580788f1d3f9f5cbe54d9d2a5b9b4eb382a30612199a2bef52a7c8467",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "970f222371b5a682a668114e8c5c230592620dc753824af8953b4b40d0d374c2",
+          "hash": "dbfd1feb8390e9f72f463737c797f646c42c5bd1fd7118ac62e23547dc9c79a9",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "d8a2f6371eb7503f3615a34fd1caa69f97116338b272f7d78ccc29e4995a68b3",
+          "hash": "cee60b718b3dffd1668c31ca8cae3ea55dbf16f7b5c7a6098e45549e8be3bde8",
           "path": "site/src/content/docs/handbook/reading-packs.md"
         },
         {
-          "hash": "67f8e6ea62d57fdea356544886a011aee01eee4e814cfa7cc520e2947a880dc7",
+          "hash": "b9d2b4eb2b7aecc53f4c856b932c9e9a42a8805116ae22ba00fc62ea255f3258",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
@@ -8193,7 +8303,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "cd40dd51fda4ebf5e991ba329e6b7c87d02ea3bd2ca7a5f38bdbe8cf4caf35de",
+          "hash": "2b582178e8143f8088d9cf61c0aea8ff7f3f4240b9bbc7b6ebad34cc0b83771b",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -8213,12 +8323,50 @@
     },
     {
       "dynamicReads": 0,
-      "dynamicSpawns": 0,
-      "dynamicSpawnsInTests": 0,
+      "dynamicSpawns": 2,
+      "dynamicSpawnsInTests": 2,
       "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
       "files": [
+        {
+          "hash": "f08e758a616e10180fc6e788042cfcec75f2fd3592f15bb76a44dd984279d41e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "scripts/summarize-pack.mjs",
+            "scripts/verify-pack.mjs"
+          ],
+          "names": [
+            "site/astro.config.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/docs-integrity.test.mjs",
+          "testFramework": "vitest"
+        },
         {
           "hash": "849bdf78e84348b19d6c7e640434a747ef8d72a2f879ee4881b2038ee2ac1b75",
           "path": "tests/fixtures/mock-pack/pack.manifest.json"
@@ -8295,7 +8443,7 @@
           "path": "tests/helpers/setup-mock-pack.mjs"
         },
         {
-          "hash": "93dfff5dade8fe672f91d13e30b2893bc4e45d88f828af9eaa727c161533e9dc",
+          "hash": "d8fd92f45f89ffea8ba1a6d85ede8dc39a3dba4abec3e7877b879ed45e458db6",
           "importNames": [
             {
               "form": "import",
@@ -8410,7 +8558,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "128e4d631e5ced12c1d5fb31f4616e66a058b6201e1183d5bd9d248afa5b8650",
+          "hash": "37024e5d12aa7a202bcc5b0af190e33b2a0b88f3b71b7ff2984936d2e3a4d2e5",
           "importNames": [
             {
               "form": "import",
@@ -8440,6 +8588,10 @@
           "importsFiles": [
             "scripts/verify-pack.mjs",
             "tests/helpers/setup-mock-pack.mjs"
+          ],
+          "names": [
+            "scripts/summarize-pack.mjs",
+            "scripts/verify-catalog.mjs"
           ],
           "packages": [
             {
@@ -8554,7 +8706,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 7
         }
       ],
       "readers": [],
@@ -8681,7 +8833,7 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 0,
+      "checksCount": 3,
       "commands": [
         {
           "dir": "",
@@ -8706,6 +8858,14 @@
             "npm"
           ],
           "step": "Lint"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "Typecheck"
         },
         {
           "dir": "",
@@ -8738,6 +8898,30 @@
             "npm"
           ],
           "step": "Dependency audit"
+        },
+        {
+          "dir": "site",
+          "job": "site-build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "site-build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Build site"
+        },
+        {
+          "dir": "site",
+          "job": "site-build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Site dependency audit"
         }
       ],
       "elsewhere": [],
@@ -8787,6 +8971,35 @@
               }
             }
           ]
+        },
+        {
+          "basis": "declared",
+          "name": "site-build",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "Setup Node.js",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
         }
       ],
       "landings": [],
@@ -8799,18 +9012,43 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "scripts",
           "depth": 0,
-          "files": 4
+          "files": 5
+        },
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 7
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 6
+          "files": 7
         }
       ],
       "readers": [],
       "runs": [
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "eslint.config.mjs",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "scripts/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
         {
           "job": "verify",
           "path": "scripts/verify-catalog.mjs",
@@ -8822,42 +9060,72 @@
           "runKind": "executes"
         },
         {
+          "job": "site-build",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "site-build",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "tests/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "tests/docs-integrity.test.mjs",
+          "runKind": "executes",
+          "via": "tsc tsconfig.json"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "tests/fuzz.test.js",
           "runKind": "executes",
-          "via": "vitest"
+          "via": "tsc tsconfig.json"
         },
         {
           "job": "verify",
           "matched": true,
           "path": "tests/manifest-schema.test.mjs",
           "runKind": "executes",
-          "via": "vitest"
+          "via": "tsc tsconfig.json"
         },
         {
           "job": "verify",
           "matched": true,
           "path": "tests/summarize-pack.test.mjs",
           "runKind": "executes",
-          "via": "vitest"
+          "via": "tsc tsconfig.json"
         },
         {
           "job": "verify",
           "matched": true,
           "path": "tests/verify-catalog.test.mjs",
           "runKind": "executes",
-          "via": "vitest"
+          "via": "tsc tsconfig.json"
         },
         {
           "job": "verify",
           "matched": true,
           "path": "tests/verify-pack.test.mjs",
           "runKind": "executes",
-          "via": "vitest"
+          "via": "tsc tsconfig.json"
         }
       ],
-      "runsCount": 7,
+      "runsCount": 13,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -8873,7 +9141,7 @@
       "tests": [
         {
           "coverage": true,
-          "files": 5,
+          "files": 6,
           "job": "verify",
           "junit": true,
           "runner": "vitest",
@@ -8920,8 +9188,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "43e8404ad656669ff0d66358fb4bd6cc0af68b8d",
-    "tracked": 1913
+    "commit": "cf1f97ddb5b315b4e44599652d7db35de89e87ac",
+    "tracked": 1919
   },
   "landings": [
     {
@@ -8937,6 +9205,12 @@
     },
     {
       "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
         {
           "by": "tests/verify-catalog.test.mjs",
           "call": "readFileSync",
@@ -9034,6 +9308,66 @@
     {
       "readers": [
         {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.es.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.fr.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.hi.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.it.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.ja.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "packages/comfyui-workflow-durability/pack/evidence/raw/src_fbbdece73b76.html",
           "call": "literal",
           "confidence": "text"
@@ -9124,6 +9458,12 @@
           "confidence": "ast"
         },
         {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "tests/fuzz.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -9137,6 +9477,30 @@
         }
       ],
       "target": "README.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.pt-BR.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.zh.md",
       "writers": []
     },
     {
@@ -9168,6 +9532,12 @@
           "confidence": "ast"
         },
         {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "tests/fuzz.test.js",
           "call": "readFileSync",
           "confidence": "ast",
@@ -9175,6 +9545,29 @@
         }
       ],
       "target": "catalog.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "docs/source-quality-notes.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "eslint.config.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "eslint.config.mjs",
       "writers": []
     },
     {
@@ -9222,6 +9615,12 @@
           "confidence": "ast"
         },
         {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "tests/verify-pack.test.mjs",
           "call": "readdirSync",
           "confidence": "ast",
@@ -9267,6 +9666,18 @@
     {
       "readers": [
         {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/research-os-self-dogfood/docs/how-to-read-this.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "catalog.json",
           "call": "literal",
           "confidence": "text"
@@ -9281,9 +9692,63 @@
           "by": "scripts/verify-pack.mjs",
           "call": "readFileSync",
           "confidence": "ast"
+        },
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "scripts/legacy-inventory.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "scripts/verify-pack.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/astro.config.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/MarkdownContent.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/Search.astro",
       "writers": []
     },
     {
@@ -9303,9 +9768,63 @@
           "by": "site/astro.config.mjs",
           "call": "autogenerate",
           "confidence": "ast"
+        },
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/content/docs/handbook/architecture.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/content/docs/handbook/index.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/content/docs/handbook/reading-packs.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/styles/starlight-custom.css",
       "writers": []
     },
     {
@@ -9317,6 +9836,17 @@
         }
       ],
       "target": "tests",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/research-os-self-dogfood/pack/evidence/raw/src_0b75376a48e4.html",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
+      "target": "tsconfig.json",
       "writers": []
     }
   ],
@@ -9343,6 +9873,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "@eslint/js",
+      "purl": "pkg:npm/%40eslint/js",
+      "range": "^9.25.0",
+      "version": "9.39.5",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
       "range": "^22.0.0",
@@ -9363,10 +9903,40 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "eslint",
+      "purl": "pkg:npm/eslint",
+      "range": "^9.25.0",
+      "version": "9.39.5",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "fast-check",
       "purl": "pkg:npm/fast-check",
       "range": "^4.11.0",
       "version": "4.11.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "globals",
+      "purl": "pkg:npm/globals",
+      "range": "^16.0.0",
+      "version": "16.5.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.8.3",
+      "version": "5.9.3",
       "versionFrom": "package-lock.json"
     },
     {
@@ -9405,8 +9975,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.4.1",
-      "version": "2.4.1",
+      "range": "^2.4.2",
+      "version": "2.4.3",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -9454,6 +10024,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 9,
+  "testFiles": 10,
   "unassigned": []
 }

@@ -36,6 +36,10 @@ This recursive proof is intentional. If the tool cannot research itself to freez
 
 ## Freeze integrity
 
-This pack was frozen with `research-os freeze` on 2026-05-08. The freeze receipt at `pack/audits/freeze-receipt.json` fingerprints 131 canonical artifacts (130 match exactly; 1 soft-warn on `research.yaml` due to a known freeze-implementation behavior: `research-os freeze` writes `frozen_at` and section statuses to `research.yaml` AFTER computing fingerprints, so the receipt hash reflects the pre-freeze state by design).
+This pack was frozen with `research-os freeze` on 2026-05-08. Because it predates post-freeze `research.yaml` fingerprinting, its exact published `research.yaml` digest and supplemental inventory are pinned in `scripts/legacy-inventory.json` (verified strictly against drift without emitting a `WARN` line). All new packs must fingerprint the post-freeze `research.yaml` and every file under `pack/` except `audits/freeze-receipt.json`.
 
-To verify: `node ../../../scripts/verify-pack.mjs .` from this directory.
+To verify from the `research-packs` root:
+
+```bash
+node scripts/verify-pack.mjs packages/research-os-self-dogfood
+```

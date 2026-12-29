@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { cpSync, mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { cpSync, mkdtempSync, rmSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
@@ -9,14 +9,20 @@ import { verifyPack } from '../scripts/verify-pack.mjs';
 import { buildMockPack } from './helpers/setup-mock-pack.mjs';
 
 const VERIFY_SCRIPT = fileURLToPath(new URL('../scripts/verify-pack.mjs', import.meta.url));
+const SUMMARIZE_SCRIPT = fileURLToPath(new URL('../scripts/summarize-pack.mjs', import.meta.url));
+const CATALOG_SCRIPT = fileURLToPath(new URL('../scripts/verify-catalog.mjs', import.meta.url));
 
-function runVerify(dir) {
+function runCli(script, args) {
   try {
-    const out = execFileSync(process.execPath, [VERIFY_SCRIPT, dir], { encoding: 'utf8' });
+    const out = execFileSync(process.execPath, [script, ...args], { encoding: 'utf8' });
     return { code: 0, stdout: out, stderr: '' };
   } catch (e) {
     return { code: e.status ?? 1, stdout: e.stdout ?? '', stderr: e.stderr ?? '' };
   }
+}
+
+function runVerify(dir) {
+  return runCli(VERIFY_SCRIPT, [dir]);
 }
 
 describe('verify-pack.mjs', () => {
@@ -202,5 +208,84 @@ describe('verify-pack.mjs', () => {
     const result = runVerify(tmpDir);
     expect(result.code).toBe(1);
     expect(result.stdout + result.stderr).toContain('FAIL');
+  });
+
+  it('reports 5 distinct freeze-receipt failure messages for incomplete fingerprints', () => {
+    const scenarios = [
+      {
+        label: 'empty canonical_artifact_hashes',
+        mutate: (r) => { r.canonical_artifact_hashes = []; },
+        expected: 'canonical_artifact_hashes is empty',
+      },
+      {
+        label: 'empty synthesis_hashes',
+        mutate: (r) => { r.synthesis_hashes = []; },
+        expected: 'synthesis_hashes is empty',
+      },
+      {
+        label: 'missing research.yaml',
+        mutate: (r) => {
+          r.canonical_artifact_hashes = r.canonical_artifact_hashes.filter((e) => e.path !== 'research.yaml');
+        },
+        expected: 'missing research.yaml',
+      },
+      {
+        label: 'missing synthesis/final-report.md',
+        mutate: (r) => {
+          r.synthesis_hashes = r.synthesis_hashes.filter((e) => e.path !== 'synthesis/final-report.md');
+        },
+        expected: 'missing synthesis/final-report.md',
+      },
+      {
+        label: 'missing synthesis/decision-brief.md',
+        mutate: (r) => {
+          r.synthesis_hashes = r.synthesis_hashes.filter((e) => e.path !== 'synthesis/decision-brief.md');
+        },
+        expected: 'missing synthesis/decision-brief.md',
+      },
+    ];
+
+    for (const scenario of scenarios) {
+      const dir = mkdtempSync(join(tmpdir(), 'research-packs-incomplete-'));
+      try {
+        buildMockPack(dir);
+        const receiptPath = join(dir, 'pack/audits/freeze-receipt.json');
+        const receipt = JSON.parse(readFileSync(receiptPath, 'utf8'));
+        scenario.mutate(receipt);
+        const content = JSON.stringify(receipt);
+        writeFileSync(receiptPath, content);
+        const manifestPath = join(dir, 'pack.manifest.json');
+        const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+        manifest.freeze_receipt_sha256 = createHash('sha256').update(content).digest('hex');
+        writeFileSync(manifestPath, JSON.stringify(manifest));
+
+        const res = verifyPack(dir);
+        expect(res.pass, scenario.label).toBe(false);
+        expect(res.reason, scenario.label).toContain(scenario.expected);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    }
+  });
+
+  it('formats root-level Zod schema errors without a leading colon', () => {
+    writeFileSync(join(tmpDir, 'pack.manifest.json'), '[]');
+    const res = verifyPack(tmpDir);
+    expect(res.pass).toBe(false);
+    expect(res.reason).toContain('pack.manifest.json schema violation:');
+    expect(res.reason).not.toMatch(/\n\s+:\s/);
+  });
+
+  it.each([
+    ['verify-pack.mjs', VERIFY_SCRIPT, '--help'],
+    ['verify-pack.mjs', VERIFY_SCRIPT, '-h'],
+    ['summarize-pack.mjs', SUMMARIZE_SCRIPT, '--help'],
+    ['summarize-pack.mjs', SUMMARIZE_SCRIPT, '-h'],
+    ['verify-catalog.mjs', CATALOG_SCRIPT, '--help'],
+    ['verify-catalog.mjs', CATALOG_SCRIPT, '-h'],
+  ])('%s exits 0 and prints usage on %s', (_name, script, flag) => {
+    const res = runCli(script, [flag]);
+    expect(res.code).toBe(0);
+    expect(res.stdout).toContain('Usage:');
   });
 });

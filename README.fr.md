@@ -50,7 +50,10 @@ Les répertoires `docs/` et `catalog.json` constituent la surface d'évaluation 
 
 | Ensemble de données | Sujet | Figé | Affirmations acceptées |
 |---------|-------|--------|-----------------|
+| [comfyui-workflow-durability](packages/comfyui-workflow-durability/) | Durabilité des workflows ComfyUI | 2026-05-09 | 302 |
 | [research-os-self-dogfood](packages/research-os-self-dogfood/) | Structure de l'ensemble de données `research-os` | 2026-05-08 | 296 |
+| [xrpl-creator-token-durability](packages/xrpl-creator-token-durability/) | Durabilité des jetons de créateur XRPL | 2026-05-10 | 251 |
+| [godot-export-runtime-durability](packages/godot-export-runtime-durability/) | Durabilité des builds de jeux narratifs Godot | 2026-05-10 | 276 |
 
 ---
 

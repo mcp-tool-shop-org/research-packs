@@ -35,7 +35,7 @@ To verify all packs at once:
 
 ```bash
 npm run verify
-# equivalent to: node scripts/verify-pack.mjs packages/*
+# equivalent to: node scripts/verify-pack.mjs packages/* && node scripts/verify-catalog.mjs
 ```
 
 ## Run tests
@@ -44,7 +44,7 @@ npm run verify
 npm test
 ```
 
-Tests cover the pack manifest Zod schema, verify-pack failure modes, and the summarize-pack README deriver.
+Tests cover the pack manifest and catalog Zod schemas, verify-pack and verify-catalog failure modes, the summarize-pack README deriver, documentation integrity, and fuzz properties.
 
 ## Read a pack
 

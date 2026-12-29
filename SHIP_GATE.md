@@ -43,10 +43,10 @@
 
 ## D. Shipping Hygiene
 
-- [x] `[all]` `verify` script exists (test + build + smoke in one command) (2026-05-09) — `npm run verify` runs `node scripts/verify-pack.mjs packages/*`; `npm test` runs vitest
+- [x] `[all]` `verify` script exists (test + build + smoke in one command) (2026-05-09) — `npm run verify` runs `node scripts/verify-pack.mjs packages/* && node scripts/verify-catalog.mjs`; `npm test` runs vitest; `npm run lint` and `npm run typecheck` run static gates
 - [x] `[all]` Version in manifest matches git tag (2026-05-09) — v0.1.0 in package.json; git tag v0.1.0 applied at publish
-- [x] `[all]` Dependency scanning runs in CI (ecosystem-appropriate) (2026-05-09) — `npm audit --audit-level=high` in verify.yml
-- [ ] `[all]` Automated dependency update mechanism exists — SKIP: no Dependabot configured (new repo; only 2 dev deps: vitest + zod; low churn expected for archive monorepo). Will add on first real traffic.
+- [x] `[all]` Dependency scanning runs in CI (ecosystem-appropriate) (2026-05-09) — `npm audit --audit-level=high` (root) and `npm audit --audit-level=moderate` (site) in verify.yml
+- [x] `[all]` Automated dependency update mechanism exists — `.github/dependabot.yml` configured for `github-actions`, root `npm`, and `/site` `npm` with grouped minor/patch rules (`open-pull-requests-limit: 0` studio policy)
 - [ ] `[npm]` SKIP: not published to npm — archive monorepo, not a package
 - [x] `[npm]` `engines.node` set (2026-05-09) — `"engines": {"node": ">=20"}` in package.json. NOTE: `[npm]` tag technically does not apply (not publishing), but engines.node is set as good practice.
 - [x] `[npm]` Lockfile committed (2026-05-09) — package-lock.json committed. NOTE: same caveat as above.
@@ -56,7 +56,7 @@
 ## E. Identity (soft gate — does not block ship)
 
 - [x] `[all]` Logo in README header (2026-05-09)
-- [x] `[all]` Translations (polyglot-mcp, 8 languages) (2026-05-09) — 6 languages generated locally by user (es, fr, hi, it, ja, zh)
+- [x] `[all]` Translations (polyglot-mcp, 8 languages) (2026-05-09) — 7 translated READMEs (`es`, `fr`, `hi`, `it`, `ja`, `pt-BR`, `zh`) plus English `README.md`
 - [x] `[org]` Landing page + Starlight handbook (2026-05-09) — site-theme init + handbook --accent cyan; 5 handbook pages; deployed to https://mcp-tool-shop-org.github.io/research-packs/
 - [x] `[all]` GitHub repo metadata: description, homepage, topics (2026-05-09) — description + 6 topics + homepage set to https://mcp-tool-shop-org.github.io/research-packs/
 
@@ -70,7 +70,4 @@ If a section doesn't apply, mark `SKIP:` with justification — don't leave it u
 **Soft gate (E):** Should be done. Product ships without it, but isn't "whole."
 
 **Archive-monorepo waivers:**
-- D4 (Dependabot): waived for initial launch; only 2 dev-only dependencies (vitest, zod). Will add when repo has real usage/traffic.
 - npm items D5, D8-D9: waived — not publishing to npm.
-- E2 (Translations): user runs locally; deferred per hard-rules.
-- E3 (Landing page): archive monorepo does not benefit from Starlight handbook; top-level docs/ serves this purpose.

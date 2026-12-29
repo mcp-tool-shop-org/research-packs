@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseManifest, PackManifestSchema } from '../scripts/manifest-schema.mjs';
+import { parseManifest } from '../scripts/manifest-schema.mjs';
 
 const VALID_MANIFEST = {
   name: 'test-pack',

@@ -55,6 +55,8 @@ Each package's `pack/` directory contains the full frozen pack: source cards, ex
 |---------|-------|--------|-----------------|
 | [comfyui-workflow-durability](packages/comfyui-workflow-durability/) | ComfyUI workflow durability (Experiment 1) | 2026-05-09 | 302 |
 | [research-os-self-dogfood](packages/research-os-self-dogfood/) | research-os pack structure | 2026-05-08 | 296 |
+| [xrpl-creator-token-durability](packages/xrpl-creator-token-durability/) | XRPL creator-token durability (Experiment 3 #2) | 2026-05-10 | 251 |
+| [godot-export-runtime-durability](packages/godot-export-runtime-durability/) | Godot narrative game build durability (Experiment 3 #3) | 2026-05-10 | 276 |
 
 ---
 

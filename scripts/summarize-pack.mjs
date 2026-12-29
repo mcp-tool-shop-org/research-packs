@@ -8,10 +8,10 @@
  * Usage: node scripts/summarize-pack.mjs <package-dir>
  */
 
-import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { parseManifest } from './manifest-schema.mjs';
+import { isMainModule } from './is-main.mjs';
 
 export function extractSummary(markdown) {
   if (typeof markdown !== 'string') {
@@ -90,17 +90,21 @@ See [\`docs/how-to-read-this.md\`](docs/how-to-read-this.md) for pack-specific r
 ${operatorSection}`;
 }
 
-function isMainModule() {
-  if (!process.argv[1]) return false;
-  try {
-    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
-  } catch {
-    return false;
-  }
-}
+const USAGE = [
+  'Usage: node scripts/summarize-pack.mjs <package-dir>',
+  '',
+  'Derives a deterministic README.md from synthesis/final-report.md and pack.manifest.json.',
+  '',
+  'Options:',
+  '  -h, --help  Show this help message and exit 0',
+].join('\n');
 
-if (isMainModule()) {
+if (isMainModule(import.meta.url)) {
   const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(USAGE);
+    process.exit(0);
+  }
   if (args.length === 0) {
     console.error('Usage: node scripts/summarize-pack.mjs <package-dir>');
     process.exit(1);

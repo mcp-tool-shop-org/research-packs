@@ -8,7 +8,7 @@ This is the `comfyui-workflow-durability` package — the frozen evidence base f
 
 ---
 
-For a general introduction to what claim IDs mean, what "frozen" means, what the freeze receipt is, and how to navigate the evidence layers, see [docs/how-to-read-a-pack.md](../../docs/how-to-read-a-pack.md).
+For a general introduction to what claim IDs mean, what "frozen" means, what the freeze receipt is, and how to navigate the evidence layers, see [docs/how-to-read-a-pack.md](../../../docs/how-to-read-a-pack.md).
 
 ---
 
@@ -49,7 +49,7 @@ Eight `gate.source_floor` waivers are active, one per section. One pack-level `p
 
 ### Operating mode used
 
-This pack was gathered with operator-staged URLs as the primary source-acquisition path. LLM-discover hallucination was 100% on the first attempt (all 8 discovered URLs were wrong GitHub repos or invented URLs). The reliable path for all 8 sections was: verify URLs against `docs.comfy.org` and `api.github.com` before gather, stage them in `urls.operator-staged.txt`, and bypass discovery. See [docs/operator-playbook.md](../../docs/operator-playbook.md) for the full operating doctrine earned by this arc.
+This pack was gathered with operator-staged URLs as the primary source-acquisition path. LLM-discover hallucination was 100% on the first attempt (all 8 discovered URLs were wrong GitHub repos or invented URLs). The reliable path for all 8 sections was: verify URLs against `docs.comfy.org` and `api.github.com` before gather, stage them in `urls.operator-staged.txt`, and bypass discovery. See [docs/operator-playbook.md](../../../docs/operator-playbook.md) for the full operating doctrine earned by this arc.
 
 ### Verify this pack
 

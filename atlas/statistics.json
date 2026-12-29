@@ -83,7 +83,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -115,7 +115,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     }
   ],
@@ -143,8 +143,8 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 12,
-        "lines": 249,
+        "commits": 13,
+        "lines": 255,
         "path": ".github/workflows/verify.yml"
       },
       {
@@ -163,8 +163,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 10,
-        "lines": 176,
+        "commits": 11,
+        "lines": 201,
         "path": "atlas/README.md"
       },
       {
@@ -173,18 +173,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 10,
-        "lines": 485,
+        "commits": 11,
+        "lines": 612,
         "path": "atlas/page.json"
       },
       {
-        "commits": 10,
-        "lines": 19725,
+        "commits": 11,
+        "lines": 19850,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 10,
-        "lines": 10075,
+        "commits": 11,
+        "lines": 10367,
         "path": "atlas/structure.json"
       },
       {
@@ -193,8 +193,8 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 11,
         "path": "docs/artifact-contract.md"
       },
       {
@@ -203,8 +203,8 @@
         "path": "package-lock.json"
       },
       {
-        "commits": 5,
-        "lines": 13,
+        "commits": 6,
+        "lines": 16,
         "path": "package.json"
       },
       {
@@ -431,6 +431,11 @@
         "commits": 1,
         "lines": 2,
         "path": "packages/comfyui-workflow-durability/synthesis/cross-section-map.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "packages/godot-export-runtime-durability/README.md"
       },
       {
         "commits": 1,
@@ -689,6 +694,11 @@
       },
       {
         "commits": 1,
+        "lines": 1,
+        "path": "packages/xrpl-creator-token-durability/README.md"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "packages/xrpl-creator-token-durability/docs/how-to-read-this.md"
       },
@@ -738,8 +748,8 @@
         "path": "scripts/legacy-inventory.json"
       },
       {
-        "commits": 1,
-        "lines": 25,
+        "commits": 2,
+        "lines": 41,
         "path": "scripts/manifest-schema.mjs"
       },
       {
@@ -748,8 +758,13 @@
         "path": "scripts/summarize-pack.mjs"
       },
       {
-        "commits": 2,
-        "lines": 261,
+        "commits": 1,
+        "lines": 179,
+        "path": "scripts/verify-catalog.mjs"
+      },
+      {
+        "commits": 3,
+        "lines": 303,
         "path": "scripts/verify-pack.mjs"
       },
       {
@@ -774,8 +789,18 @@
       },
       {
         "commits": 1,
+        "lines": 3,
+        "path": "site/src/content/docs/handbook/architecture.md"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "site/src/content/docs/handbook/getting-started.md"
+      },
+      {
+        "commits": 1,
+        "lines": 37,
+        "path": "site/src/content/docs/handbook/reference.md"
       },
       {
         "commits": 1,
@@ -798,13 +823,28 @@
         "path": "site/src/styles/starlight-custom.css"
       },
       {
-        "commits": 1,
-        "lines": 261,
+        "commits": 2,
+        "lines": 262,
         "path": "tests/fuzz.test.js"
       },
       {
-        "commits": 2,
-        "lines": 50,
+        "commits": 1,
+        "lines": 41,
+        "path": "tests/helpers/setup-mock-pack.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "tests/manifest-schema.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 136,
+        "path": "tests/verify-catalog.test.mjs"
+      },
+      {
+        "commits": 3,
+        "lines": 137,
         "path": "tests/verify-pack.test.mjs"
       }
     ]
@@ -813,9 +853,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-29T21:37:38.919Z",
+  "generatedAt": "2026-12-29T23:27:36.126Z",
   "generatedFrom": {
-    "commit": "43e8404ad656669ff0d66358fb4bd6cc0af68b8d"
+    "commit": "cf1f97ddb5b315b4e44599652d7db35de89e87ac"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -829,71 +869,71 @@
     {
       "a": ".github/workflows/verify.yml",
       "b": "atlas/README.md",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
+      "either": 11,
+      "shared": 7,
+      "strength": 0.636364
     },
     {
       "a": ".github/workflows/verify.yml",
       "b": "atlas/page.json",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
+      "either": 11,
+      "shared": 7,
+      "strength": 0.636364
     },
     {
       "a": ".github/workflows/verify.yml",
       "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
+      "either": 11,
+      "shared": 7,
+      "strength": 0.636364
     },
     {
       "a": ".github/workflows/verify.yml",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
+      "either": 11,
+      "shared": 7,
+      "strength": 0.636364
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     }
   ],
@@ -907,16 +947,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-29T13:47:15-05:00",
-    "inScopeFiles": 1918,
+    "headDate": "2026-12-29T16:41:31-05:00",
+    "inScopeFiles": 1924,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 19,
+    "qualifyingCommits": 20,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-02T18:47:15.000Z",
+    "since": "2026-07-02T21:41:31.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
