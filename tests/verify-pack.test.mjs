@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { cpSync, mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
@@ -25,6 +25,36 @@ describe('verify-pack.mjs', () => {
     tmpDir = mkdtempSync(join(tmpdir(), 'research-packs-test-'));
     buildMockPack(tmpDir);
   });
+
+  afterEach(() => rmSync(tmpDir, { recursive: true, force: true }));
+
+  it('checks the historical audit bytes independently of the receipt', () => {
+    const published = fileURLToPath(new URL('../packages/research-os-self-dogfood/', import.meta.url));
+    const copy = join(tmpDir, 'published');
+    cpSync(published, copy, { recursive: true });
+    expect(runVerify(copy).code).toBe(0);
+    writeFileSync(join(copy, 'pack/audits/pack-audit.json'), '{}');
+    expect(runVerify(copy).code).toBe(1);
+  });
+
+  it.each(['synthesis/final-report.md', 'synthesis/decision-brief.md', 'pack/research.yaml',
+    'pack/unlisted.md', 'synthesis/unlisted.md'])('refuses altered or unlisted %s', path => {
+    writeFileSync(join(tmpDir, path), 'changed');
+    expect(runVerify(tmpDir).code).toBe(1);
+  });
+
+  it.each(['canonical_artifact_hashes', 'synthesis_hashes', 'pack_audit_hash', 'handoff_hash'])(
+    'refuses incomplete or inconsistent %s', field => {
+      const path = join(tmpDir, 'pack/audits/freeze-receipt.json');
+      const receipt = JSON.parse(readFileSync(path));
+      receipt[field] = field.endsWith('hashes') ? [] : '0'.repeat(64);
+      const content = JSON.stringify(receipt);
+      writeFileSync(path, content);
+      const manifest = join(tmpDir, 'pack.manifest.json');
+      writeFileSync(manifest, JSON.stringify({ ...JSON.parse(readFileSync(manifest)),
+        freeze_receipt_sha256: createHash('sha256').update(content).digest('hex') }));
+      expect(runVerify(tmpDir).code).toBe(1);
+    });
 
   it('PASSes on a valid mock pack', () => {
     const result = runVerify(tmpDir);

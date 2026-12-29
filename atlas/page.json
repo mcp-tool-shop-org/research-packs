@@ -20,76 +20,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 2,
       "assigned": 0,
-      "changed": 9,
+      "changed": 11,
       "moved": 0,
-      "parts": 4,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`41 21 * * 5`), Friday at 21:41 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Verify's push trigger now also names `**/*.md` and `LICENSE`.",
-        "subjects": [
-          ".github/workflows/verify.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Verify now also starts by hand.",
-        "subjects": [
-          ".github/workflows/verify.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 1 more change to a door.",
-        "subjects": []
-      },
-      {
         "kind": "landing",
-        "sentence": "CONTRIBUTING.md is now read by packages/research-os-self-dogfood/pack/evidence/raw/src_0b75376a48e4.html and packages/research-os-self-dogfood/pack/evidence/raw/src_ac6052de3047.html.",
+        "sentence": "scripts/legacy-inventory.json is now read by scripts/verify-pack.mjs.",
         "subjects": [
-          "CONTRIBUTING.md",
-          "packages/research-os-self-dogfood/pack/evidence/raw/src_0b75376a48e4.html",
-          "packages/research-os-self-dogfood/pack/evidence/raw/src_ac6052de3047.html"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "README.md is now also read by scripts/verify-pack.mjs and tests/fuzz.test.js.",
-        "subjects": [
-          "README.md",
-          "scripts/verify-pack.mjs",
-          "tests/fuzz.test.js"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "catalog.json is now read by tests/fuzz.test.js.",
-        "subjects": [
-          "catalog.json",
-          "tests/fuzz.test.js"
+          "scripts/legacy-inventory.json",
+          "scripts/verify-pack.mjs"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "4 files added and 9 changed content, across 4 parts.",
+        "sentence": "2 files added and 11 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ce75443a9ec45f2ca390f73d13d23683069115bf",
-      "generatedAt": "2026-12-05T18:45:40.704Z"
+      "commit": "880e0111bc3b759fececc75bdf44c5ad64055c36",
+      "generatedAt": "2026-12-08T22:09:02.591Z"
     },
     "unchanged": false
   },
@@ -98,9 +54,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "880e0111bc3b759fececc75bdf44c5ad64055c36",
+  "commit": "41681b8a68c56aa333901b372747b387ac9cf18d",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly JSON data (1166 files) and Markdown (431); code in HTML (174), JavaScript (9), CSS (2), TypeScript (2) and Astro (1). Work enters through 3 doors; the busiest is Verify, which reaches 2 parts. It deploys a site to GitHub Pages.",
+  "derived": "7 parts, mostly JSON data (1167 files) and Markdown (431); code in HTML (174), JavaScript (10), CSS (2), TypeScript (2) and Astro (1). Work enters through 3 doors; the busiest is Verify, which reaches 2 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "checks": [],
@@ -203,10 +159,10 @@
   "edges": [],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-08T22:09:02.591Z",
+  "generatedAt": "2026-12-29T18:40:28.505Z",
   "limits": [
     "1 read uses a path built at run time and is not named here.",
-    "1 write and 11 reads go to a path their caller passes, not to this repository.",
+    "1 write and 15 reads go to a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/verify.yml",

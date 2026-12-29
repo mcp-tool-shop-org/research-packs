@@ -44,7 +44,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "2564b8043935cdf03f304aef3b6029582313da39443571cc0fd4d2c0f0fe21b3",
+          "hash": "f9a7afe108ec212692969c8ac40a496e0852bfb895b73f638b7e3406ebb25172",
           "path": "docs/artifact-contract.md"
         },
         {
@@ -7518,7 +7518,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "678756eaa56016cf7654e9cdb4edaf3d228288f09036690d424b27c2536117ad",
+          "hash": "7ee5b31781e2a8798fa34b92fbf690c1a96a53077d6a92fdbab5b112bcfe6843",
           "path": ".gitattributes"
         },
         {
@@ -7558,7 +7558,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "c070abb7126d82ca47aa2cd65254e5b9713b20871a0233d5d226abbab9e1e373",
+          "hash": "728e194d2255d0d4163c5ad2585c346822db238703ad2266b50eb0bec70cc719",
           "path": "README.md"
         },
         {
@@ -7617,6 +7617,10 @@
       "entryPoints": [],
       "externals": 0,
       "files": [
+        {
+          "hash": "a28e06840d6823c9b1d27853c9a2b9d0f9d069a7a40a14b17026ffc723cc6b2a",
+          "path": "scripts/legacy-inventory.json"
+        },
         {
           "exports": [
             "parseCatalog",
@@ -7695,46 +7699,56 @@
           ],
           "failurePaths": [
             {
+              "in": "inventory",
+              "kind": "throw",
+              "line": 31
+            },
+            {
               "in": "isRegularFile",
               "kind": "catch",
-              "line": 46
+              "line": 61
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 73
+              "line": 88
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 89
+              "line": 95
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 115
+              "line": 111
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 138
+              "line": 137
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 177
+              "line": 163
+            },
+            {
+              "in": "verifyPack",
+              "kind": "catch",
+              "line": 202
             },
             {
               "in": "isMainModule",
               "kind": "catch",
-              "line": 221
+              "line": 284
             },
             {
               "kind": "catch",
-              "line": 244
+              "line": 307
             }
           ],
-          "hash": "0f0276c1c1ca29d0cbd26a5264ed9799c539d3b575d529f1f75bb0e43a48a6c0",
+          "hash": "89969e03652f13307005b19a1f93cc9cf71789126d8423c501a17e1dceaa16c4",
           "importsFiles": [
             "scripts/manifest-schema.mjs"
           ],
@@ -7743,7 +7757,7 @@
             {
               "calls": [
                 {
-                  "line": 92,
+                  "line": 114,
                   "name": "parseManifest",
                   "target": {
                     "file": "scripts/manifest-schema.mjs"
@@ -7766,14 +7780,14 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 11,
+          "reads": 15,
           "where": [
             "caller"
           ],
           "writes": 1
         }
       ],
-      "outsideReads": 11,
+      "outsideReads": 15,
       "outsideWrites": 1,
       "role": "code",
       "testRunners": [
@@ -7791,7 +7805,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "558702dfd978d04dc7a351f6722ac68437eb9ab9fdad931c68a181c825fe5e14",
+          "hash": "4a389b150546bfcd9a74501e4554e8b2ae36e4b2b990a43f9c876a31fe4ffd90",
           "importNames": [
             {
               "form": "import",
@@ -7847,11 +7861,51 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "2de9d46a24d0be6fe14fdaf6aa6a4e707f34d0b59b9a527605f7a8a000b6b6be",
+          "hash": "a0a6504e974d462797e200982ebcce6432e06f4c444e8da737d03b66c5dfcfa5",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "chromium"
+                }
+              ],
+              "purl": "pkg:npm/playwright",
+              "specifier": "playwright",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "preview"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/playwright"
+            }
+          ],
+          "path": "site/check-a11y.mjs"
+        },
+        {
+          "hash": "6a27ec7e581005dc148e08fa6e998d607f0d282223eb660b324f90fcc5152c1e",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "ede5fe47605b55555e8d3ed7b2eb904e0c9b03a975348882ae0a870ef5b98bb7",
+          "hash": "73cb999d50dd4535d2f260eaa474d2535a5d6c3d33a5ebc817ebd9b3b995fb2f",
           "path": "site/package.json"
         },
         {
@@ -7916,7 +7970,7 @@
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
-          "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "hash": "86518a1ef798bb702b730ea6174d3c97c5c3e9e7eb7872ca7170c1f7e276f97d",
           "importNames": [
             {
               "form": "import",
@@ -8046,11 +8100,11 @@
           "path": "site/src/site-config.ts"
         },
         {
-          "hash": "29ee8df91833e694bdba973126b34a6177de4cf01dab6d9ef7d3126e8e2b67fb",
+          "hash": "f3d5d43c2a9683ad5df2917538c196cd124d27310653d85b1d6b1f4ea7f08c05",
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "b17173f07c0db8b532533b5de48035355a12d9582f0918d75b12214b07d53a17",
+          "hash": "cd40dd51fda4ebf5e991ba329e6b7c87d02ea3bd2ca7a5f38bdbe8cf4caf35de",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -8217,7 +8271,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "e260da6b9f7b3c63dd3036e2f0b6b34825353cee93517de70d835b28aa42a61a",
+          "hash": "5734d3198e208ce0f1cb471c5754374e718e3c7b481e101902da5cbba00ce79a",
           "importNames": [
             {
               "form": "import",
@@ -8234,6 +8288,9 @@
                 },
                 {
                   "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
                 }
               ],
               "purl": "pkg:npm/vitest",
@@ -8707,8 +8764,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "880e0111bc3b759fececc75bdf44c5ad64055c36",
-    "tracked": 1909
+    "commit": "41681b8a68c56aa333901b372747b387ac9cf18d",
+    "tracked": 1911
   },
   "landings": [
     {
@@ -9011,6 +9068,17 @@
     {
       "readers": [
         {
+          "by": "scripts/verify-pack.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "scripts/legacy-inventory.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -9127,8 +9195,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.2.0",
-      "version": "2.2.0",
+      "range": "^2.4.1",
+      "version": "2.4.1",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -9159,6 +9227,16 @@
       "purl": "pkg:npm/tailwindcss",
       "range": "^4.2.0",
       "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "playwright",
+      "purl": "pkg:npm/playwright",
+      "range": "^1.66.1",
+      "version": "1.66.1",
       "versionFrom": "site/package-lock.json"
     }
   ],

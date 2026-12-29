@@ -108,7 +108,9 @@ The monorepo serves three distinct audiences simultaneously. Every package direc
 
 **Entry point:** `packages/<name>/pack/`
 
-**Guarantee:** The freeze receipt fingerprints every canonical artifact. `verify-pack.mjs` reproduces every sha256 from the live files. A PASS means the pack has not drifted since freeze.
+**Verification scope.** The verifier checks the freeze receipt, fingerprinted bytes and published synthesis copies. New packs must fingerprint all files under `pack/` except the receipt itself. Include the final frozen configuration. When present, audit and handoff hashes must match the corresponding JSON files.
+
+The four historical packs at commit `41681b8` recorded pre-freeze configuration hashes and omitted supporting files. For those exact receipts, `scripts/legacy-inventory.json` pins the published configuration and the SHA-256 of the JSON array of supplemental [relative path, file digest] pairs sorted by path. The self-dogfood report has a CRLF internal copy and an LF publication. These checks detect drift from the published checkout. They cannot establish the original provenance of unrecorded files. Review changes to this baseline independently.
 
 ### Lane 3 — Method proof
 

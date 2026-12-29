@@ -13,7 +13,7 @@ export default defineConfig({
       description: 'Frozen research packs with source truth, claim traceability, and audit receipts.',
       logo: {
         src: './src/assets/logo.png',
-        alt: 'research-packs',
+        alt: '',
         href: '/research-packs/',
         replacesTitle: false,
       },
