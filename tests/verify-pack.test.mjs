@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { verifyPack } from '../scripts/verify-pack.mjs';
 import { buildMockPack } from './helpers/setup-mock-pack.mjs';
 
 const VERIFY_SCRIPT = fileURLToPath(new URL('../scripts/verify-pack.mjs', import.meta.url));
@@ -32,31 +33,42 @@ describe('verify-pack.mjs', () => {
     const published = fileURLToPath(new URL('../packages/research-os-self-dogfood/', import.meta.url));
     const copy = join(tmpDir, 'published');
     cpSync(published, copy, { recursive: true });
+    expect(verifyPack(copy).pass).toBe(true);
     expect(runVerify(copy).code).toBe(0);
     writeFileSync(join(copy, 'pack/audits/pack-audit.json'), '{}');
+    expect(verifyPack(copy).reason).toContain('Supplementary pack inventory mismatch');
     expect(runVerify(copy).code).toBe(1);
   });
 
   it.each(['synthesis/final-report.md', 'synthesis/decision-brief.md', 'pack/research.yaml',
     'pack/unlisted.md', 'synthesis/unlisted.md'])('refuses altered or unlisted %s', path => {
     writeFileSync(join(tmpDir, path), 'changed');
+    expect(verifyPack(tmpDir).pass).toBe(false);
     expect(runVerify(tmpDir).code).toBe(1);
   });
 
-  it.each(['canonical_artifact_hashes', 'synthesis_hashes', 'pack_audit_hash', 'handoff_hash'])(
+  it('requires every published synthesis copy, including working material', () => {
+    rmSync(join(tmpDir, 'synthesis/working-report.md'));
+    expect(verifyPack(tmpDir).reason).toContain('Missing published report');
+  });
+
+  it.each(['duplicate', 'canonical_artifact_hashes', 'synthesis_hashes', 'pack_audit_hash', 'handoff_hash'])(
     'refuses incomplete or inconsistent %s', field => {
       const path = join(tmpDir, 'pack/audits/freeze-receipt.json');
       const receipt = JSON.parse(readFileSync(path));
-      receipt[field] = field.endsWith('hashes') ? [] : '0'.repeat(64);
+      if (field === 'duplicate') receipt.synthesis_hashes.push(receipt.synthesis_hashes[0]);
+      else receipt[field] = field.endsWith('hashes') ? [] : '0'.repeat(64);
       const content = JSON.stringify(receipt);
       writeFileSync(path, content);
       const manifest = join(tmpDir, 'pack.manifest.json');
       writeFileSync(manifest, JSON.stringify({ ...JSON.parse(readFileSync(manifest)),
         freeze_receipt_sha256: createHash('sha256').update(content).digest('hex') }));
+      expect(verifyPack(tmpDir).pass).toBe(false);
       expect(runVerify(tmpDir).code).toBe(1);
     });
 
   it('PASSes on a valid mock pack', () => {
+    expect(verifyPack(tmpDir).pass).toBe(true);
     const result = runVerify(tmpDir);
     expect(result.code).toBe(0);
     expect(result.stdout).toContain('PASS');
