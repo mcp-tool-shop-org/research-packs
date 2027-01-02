@@ -35,6 +35,60 @@ site-search button[data-open-modal] > kbd {
   --pagefind-ui-border: #888b96;
 }
 
+/* WCAG 2.2 SC 1.4.3 Contrast (>= 4.5:1) for Pagefind search input placeholder */
+:root[data-theme="light"] #starlight__search .pagefind-ui__search-input::placeholder {
+  color: #52525b;
+  opacity: 1;
+}
+
+:root:not([data-theme="light"]) #starlight__search .pagefind-ui__search-input::placeholder {
+  color: #b4b7c2;
+  opacity: 1;
+}
+
+/* WCAG 2.2 SC 1.4.12 Text Spacing: prevent mobile header title clipping at 320px */
+@media (max-width: 50rem) {
+  .title-wrapper {
+    overflow: visible;
+    min-width: 0;
+  }
+
+  a.site-title {
+    gap: 0.5rem;
+    font-size: 1rem;
+    white-space: normal;
+    line-height: 1.2;
+    min-width: 0;
+  }
+
+  a.site-title img {
+    height: 1.5rem;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  a.site-title span {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+}
+
+/* WCAG 2.2 SC 1.4.11 / SC 2.4.7: high-contrast keyboard focus ring on Expressive Code blocks */
+:root:not([data-theme="light"]),
+:root:not([data-theme="light"]) .expressive-code {
+  --ec-focusBrd: #67e8f9;
+}
+
+:root[data-theme="light"],
+:root[data-theme="light"] .expressive-code {
+  --ec-focusBrd: #065f46;
+}
+
+.expressive-code pre:focus-visible {
+  outline: 3px solid var(--ec-focusBrd);
+  outline-offset: -3px;
+}
+
 /* WCAG 2.2 SC 2.1.1 / 1.4.10: keyboard-focusable horizontal scroll for handbook tables */
 .sl-markdown-content .st-table-wrap {
   overflow-x: auto;
