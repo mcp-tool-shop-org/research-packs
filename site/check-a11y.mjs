@@ -99,6 +99,35 @@ try {
       const mobileSearchLabel = await mobilePage.locator('site-search button[data-open-modal]').getAttribute('aria-label');
       assert.equal(mobileSearchLabel, 'Search', path + ' mobile search aria-label');
       await assertAccessibleTables(mobilePage, path);
+
+      // WCAG 2.2 SC 1.4.12: verify header title does not clip at 320px normally or under text-spacing overrides
+      const checkHeaderNoClip = async (label) => {
+        const clip = await mobilePage.evaluate(() => {
+          const wrapper = document.querySelector('.title-wrapper');
+          const title = document.querySelector('a.site-title');
+          const span = document.querySelector('a.site-title span');
+          if (!wrapper || !title || !span) return null;
+          const wrapperRect = wrapper.getBoundingClientRect();
+          const spanRect = span.getBoundingClientRect();
+          return {
+            wrapperOverflow: wrapper.scrollWidth - wrapper.clientWidth,
+            titleOverflow: title.scrollWidth - title.clientWidth,
+            rightClip: spanRect.right - wrapperRect.right,
+            docScrollWidth: document.documentElement.scrollWidth,
+          };
+        });
+        assert.ok(clip, `${path} (${label}): missing header title elements`);
+        assert.ok(clip.wrapperOverflow <= 1, `${path} (${label}): .title-wrapper clipped by ${clip.wrapperOverflow}px`);
+        assert.ok(clip.titleOverflow <= 1, `${path} (${label}): a.site-title clipped by ${clip.titleOverflow}px`);
+        assert.ok(clip.rightClip <= 1, `${path} (${label}): title text overflows wrapper by ${clip.rightClip.toFixed(1)}px`);
+        assert.equal(clip.docScrollWidth, 320, `${path} (${label}): horizontal overflow ${clip.docScrollWidth}px`);
+      };
+      await checkHeaderNoClip('normal');
+      await mobilePage.addStyleTag({
+        content: '* { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.5 !important; }',
+      });
+      await checkHeaderNoClip('text-spacing');
+
       console.log('mobile-light', path, ratio.toFixed(2));
       continue;
     }
@@ -167,7 +196,28 @@ try {
       assert.ok(vsBtnBg >= 3.0, `${theme}:${path}: search button border vs button bg ${vsBtnBg.toFixed(2)} < 3.0`);
       assert.ok(vsHeaderBg >= 3.0, `${theme}:${path}: search button border vs header bg ${vsHeaderBg.toFixed(2)} < 3.0`);
 
-      // Verify unfocused search modal input border contrast on the handbook index page
+      // WCAG 2.2 SC 1.4.11 / SC 2.4.7: keyboard focus ring contrast on scrollable Expressive Code blocks
+      const codePre = page.locator('.expressive-code pre[tabindex="0"]').first();
+      if ((await codePre.count()) > 0) {
+        await page.keyboard.press('Tab');
+        await codePre.focus();
+        const codeFocus = await codePre.evaluate((el) => {
+          const st = getComputedStyle(el);
+          return {
+            outlineStyle: st.outlineStyle,
+            outlineColor: st.outlineColor,
+            bgColor: st.backgroundColor,
+          };
+        });
+        assert.notEqual(codeFocus.outlineStyle, 'none', `${theme}:${path}: code block missing focus outline`);
+        const focusContrast = contrastRatio(codeFocus.outlineColor, codeFocus.bgColor);
+        assert.ok(
+          focusContrast >= 3.0,
+          `${theme}:${path}: code block focus ring contrast ${focusContrast.toFixed(2)} < 3.0`,
+        );
+      }
+
+      // Verify unfocused search modal input border, placeholder contrast, & live status region on handbook index
       if (path === 'handbook/') {
         await page.locator('site-search button[data-open-modal]').click();
         const input = page.locator('#starlight__search .pagefind-ui__search-input');
@@ -179,10 +229,13 @@ try {
           if (!inp || !dialog) return null;
           const inpStyle = getComputedStyle(inp);
           const dlgStyle = getComputedStyle(dialog);
+          const placeholderStyle = getComputedStyle(inp, '::placeholder');
           return {
             borderColor: inpStyle.borderTopColor,
             inputBg: inpStyle.backgroundColor,
             dialogBg: dlgStyle.backgroundColor,
+            placeholderColor: placeholderStyle.color,
+            placeholderOpacity: Number(placeholderStyle.opacity),
           };
         });
         assert.ok(inputMetrics, `${theme}:${path}: missing Pagefind search input`);
@@ -190,11 +243,32 @@ try {
         const vsDialogBg = contrastRatio(inputMetrics.borderColor, inputMetrics.dialogBg);
         assert.ok(vsInputBg >= 3.0, `${theme}:${path}: search input border vs input bg ${vsInputBg.toFixed(2)} < 3.0`);
         assert.ok(vsDialogBg >= 3.0, `${theme}:${path}: search input border vs dialog bg ${vsDialogBg.toFixed(2)} < 3.0`);
+
+        assert.equal(inputMetrics.placeholderOpacity, 1, `${theme}:${path}: search placeholder opacity must be 1`);
+        const vsPlaceholder = contrastRatio(inputMetrics.placeholderColor, inputMetrics.inputBg);
+        assert.ok(
+          vsPlaceholder >= 4.5,
+          `${theme}:${path}: search placeholder contrast ${vsPlaceholder.toFixed(2)} < 4.5`,
+        );
+
+        await input.fill('pack');
+        const statusMsg = page.locator('#starlight__search .pagefind-ui__message').first();
+        await statusMsg.waitFor({ state: 'attached', timeout: 5000 });
+        const liveAttrs = await statusMsg.evaluate((el) => ({
+          role: el.getAttribute('role'),
+          ariaLive: el.getAttribute('aria-live'),
+          ariaAtomic: el.getAttribute('aria-atomic'),
+        }));
+        assert.equal(liveAttrs.role, 'status', `${theme}:${path}: .pagefind-ui__message missing role="status"`);
+        assert.equal(liveAttrs.ariaLive, 'polite', `${theme}:${path}: .pagefind-ui__message missing aria-live="polite"`);
+        assert.equal(liveAttrs.ariaAtomic, 'true', `${theme}:${path}: .pagefind-ui__message missing aria-atomic="true"`);
+
         console.log(
           `desktop-${theme}`,
           path,
           `btn=${vsBtnBg.toFixed(2)}/${vsHeaderBg.toFixed(2)}`,
           `input=${vsInputBg.toFixed(2)}/${vsDialogBg.toFixed(2)}`,
+          `placeholder=${vsPlaceholder.toFixed(2)}`,
         );
       }
     }

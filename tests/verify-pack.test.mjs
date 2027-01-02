@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { cpSync, mkdtempSync, rmSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { verifyPack } from '../scripts/verify-pack.mjs';
+import { verifyPack, expandPackageArgs, runVerifyCli } from '../scripts/verify-pack.mjs';
 import { buildMockPack } from './helpers/setup-mock-pack.mjs';
 
 const VERIFY_SCRIPT = fileURLToPath(new URL('../scripts/verify-pack.mjs', import.meta.url));
@@ -287,5 +287,151 @@ describe('verify-pack.mjs', () => {
     const res = runCli(script, [flag]);
     expect(res.code).toBe(0);
     expect(res.stdout).toContain('Usage:');
+  });
+
+  describe('expandPackageArgs and CLI glob/argument handling', () => {
+    let multiRoot;
+
+    beforeEach(() => {
+      multiRoot = mkdtempSync(join(tmpdir(), 'research-packs-glob-'));
+      const alphaDir = join(multiRoot, 'alpha-durability');
+      const betaDir = join(multiRoot, 'beta-durability');
+      const gammaDir = join(multiRoot, 'gamma-notes');
+      mkdirSync(alphaDir, { recursive: true });
+      mkdirSync(betaDir, { recursive: true });
+      mkdirSync(gammaDir, { recursive: true });
+      buildMockPack(alphaDir);
+      buildMockPack(betaDir);
+      buildMockPack(gammaDir);
+      writeFileSync(join(multiRoot, 'not-a-dir.txt'), 'ignore me', 'utf8');
+    });
+
+    afterEach(() => rmSync(multiRoot, { recursive: true, force: true }));
+
+    it('passes literal paths through unchanged', () => {
+      const res = expandPackageArgs([join(multiRoot, 'alpha-durability')]);
+      expect(res.errors).toEqual([]);
+      expect(res.targets).toEqual([join(multiRoot, 'alpha-durability')]);
+    });
+
+    it('expands wildcard, prefix, suffix, and infix filters in sorted order', () => {
+      const all = expandPackageArgs([join(multiRoot, '*')]);
+      expect(all.errors).toEqual([]);
+      expect(all.targets).toEqual([
+        join(multiRoot, 'alpha-durability'),
+        join(multiRoot, 'beta-durability'),
+        join(multiRoot, 'gamma-notes'),
+      ]);
+
+      const prefix = expandPackageArgs([join(multiRoot, 'alpha-*')]);
+      expect(prefix.errors).toEqual([]);
+      expect(prefix.targets).toEqual([join(multiRoot, 'alpha-durability')]);
+
+      const suffix = expandPackageArgs([join(multiRoot, '*-durability')]);
+      expect(suffix.errors).toEqual([]);
+      expect(suffix.targets).toEqual([
+        join(multiRoot, 'alpha-durability'),
+        join(multiRoot, 'beta-durability'),
+      ]);
+
+      const infix = expandPackageArgs([join(multiRoot, 'b*durability')]);
+      expect(infix.errors).toEqual([]);
+      expect(infix.targets).toEqual([join(multiRoot, 'beta-durability')]);
+    });
+
+    it('reports errors on empty directory globs, unmatched filters, missing bases, and multi-segment globs', () => {
+      const emptyDir = join(multiRoot, 'empty');
+      mkdirSync(emptyDir, { recursive: true });
+
+      const emptyRes = expandPackageArgs([join(emptyDir, '*')]);
+      expect(emptyRes.targets).toEqual([]);
+      expect(emptyRes.errors[0]).toContain('No package directories matched pattern');
+
+      const noMatchRes = expandPackageArgs([join(multiRoot, 'nope-*')]);
+      expect(noMatchRes.targets).toEqual([]);
+      expect(noMatchRes.errors[0]).toContain('No package directories matched pattern');
+
+      const missingBase = expandPackageArgs([join(multiRoot, 'does-not-exist', '*')]);
+      expect(missingBase.targets).toEqual([]);
+      expect(missingBase.errors[0]).toContain('No package directories matched pattern');
+
+      const multiSeg = expandPackageArgs([join(multiRoot, '*', '*')]);
+      expect(multiSeg.targets).toEqual([]);
+      expect(multiSeg.errors[0]).toContain('Unsupported multi-segment wildcard pattern');
+    });
+
+    it('exercises runVerifyCli in-process for help, zero-arg, glob, multi-arg, and failure paths', () => {
+      const capture = () => {
+        const logs = [];
+        const errs = [];
+        return {
+          io: { log: (m) => logs.push(m), error: (m) => errs.push(m) },
+          logs,
+          errs,
+        };
+      };
+
+      const help = capture();
+      expect(runVerifyCli(['--help'], help.io)).toBe(0);
+      expect(help.logs.join('\n')).toContain('Usage:');
+
+      const zero = capture();
+      expect(runVerifyCli([], zero.io)).toBe(1);
+      expect(zero.errs.join('\n')).toContain('Usage:');
+
+      const emptyGlob = capture();
+      expect(runVerifyCli([join(multiRoot, 'unmatched-*')], emptyGlob.io)).toBe(1);
+      expect(emptyGlob.errs.join('\n')).toContain('FAIL');
+      expect(emptyGlob.errs.join('\n')).toContain('No package directories matched pattern');
+
+      const filteredGlob = capture();
+      expect(runVerifyCli([join(multiRoot, '*-durability')], filteredGlob.io)).toBe(0);
+      expect(filteredGlob.logs.filter((l) => l.startsWith('PASS')).length).toBe(2);
+
+      const multiPass = capture();
+      expect(
+        runVerifyCli([join(multiRoot, 'alpha-durability'), join(multiRoot, 'gamma-notes')], multiPass.io),
+      ).toBe(0);
+      expect(multiPass.logs.filter((l) => l.startsWith('PASS')).length).toBe(2);
+
+      // Corrupt beta-durability and verify multi-arg exits 1 while reporting both PASS and FAIL
+      rmSync(join(multiRoot, 'beta-durability', 'README.md'));
+      const multiMixed = capture();
+      expect(
+        runVerifyCli([join(multiRoot, 'alpha-durability'), join(multiRoot, 'beta-durability')], multiMixed.io),
+      ).toBe(1);
+      expect(multiMixed.logs.join('\n')).toContain('PASS');
+      expect(multiMixed.errs.join('\n')).toContain('FAIL');
+    });
+
+    it('exits non-zero via subprocess on zero arguments, empty globs, and mixed multi-arg runs', () => {
+      const zero = runCli(VERIFY_SCRIPT, []);
+      expect(zero.code).toBe(1);
+      expect(zero.stderr).toContain('Usage:');
+
+      const emptyGlob = runCli(VERIFY_SCRIPT, [join(multiRoot, 'does-not-match-*')]);
+      expect(emptyGlob.code).toBe(1);
+      expect(emptyGlob.stderr).toContain('No package directories matched pattern');
+
+      const prefixGlob = runCli(VERIFY_SCRIPT, [join(multiRoot, 'alpha-*')]);
+      expect(prefixGlob.code).toBe(0);
+      expect(prefixGlob.stdout).toContain('PASS');
+
+      const multiOk = runCli(VERIFY_SCRIPT, [
+        join(multiRoot, 'alpha-durability'),
+        join(multiRoot, 'gamma-notes'),
+      ]);
+      expect(multiOk.code).toBe(0);
+      expect(multiOk.stdout.match(/PASS {2}/g)?.length).toBe(2);
+
+      rmSync(join(multiRoot, 'gamma-notes', 'README.md'));
+      const multiFail = runCli(VERIFY_SCRIPT, [
+        join(multiRoot, 'alpha-durability'),
+        join(multiRoot, 'gamma-notes'),
+      ]);
+      expect(multiFail.code).toBe(1);
+      expect(multiFail.stdout).toContain('PASS');
+      expect(multiFail.stderr).toContain('FAIL');
+    });
   });
 });

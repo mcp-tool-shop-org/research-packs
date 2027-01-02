@@ -1,20 +1,16 @@
 # research-packs: how it works
 
-Mapped at 2026-12-29 from commit cf1f97d by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 1e522dd by Atlas 1.28.0.
 
 ## What this is
 
 7 parts, mostly JSON data (1168 files) and Markdown (431); code in HTML (174), JavaScript (15), Astro (3), CSS (2) and TypeScript (2). Work enters through 3 doors; the busiest is Verify, which reaches 4 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-29 (43e8404)
+## What changed since 2026-12-29 (cf1f97d)
 
-- Verify now also runs site/astro.config.mjs, site/src/ and tests/docs-integrity.test.mjs.
-- Verify now also checks eslint.config.mjs, scripts/ and tests/.
-- .github/workflows/verify.yml is now also read by tests/docs-integrity.test.mjs.
-- README.es.md is now read by tests/docs-integrity.test.mjs.
-- README.fr.md is now read by tests/docs-integrity.test.mjs.
-- And 22 more new writers and readers of places.
-- 6 files added and 36 changed content, across 7 parts.
+- site/package-lock.json is now read by tests/docs-integrity.test.mjs.
+- scripts/verify-pack.mjs now starts at `runVerifyCli`; it started at `verifyPack`.
+- 9 files changed content, across 3 parts.
 
 ## What comes in
 
@@ -26,7 +22,7 @@ Mapped at 2026-12-29 from commit cf1f97d by Atlas 1.28.0.
 
 1. The workflow runs scripts/verify-catalog.mjs and scripts/verify-pack.mjs in scripts, site/astro.config.mjs and site/src/ in the site, and 6 files in tests; it checks eslint.config.mjs in the repository root, scripts/ in scripts and tests/ in tests.
    1. Inside scripts/verify-catalog.mjs, `verifyCatalog` does, in order: `parseCatalog` and `parseManifest`.
-   2. Inside scripts/verify-pack.mjs, `verifyPack` does, in order: `parseManifest` and `generateReadme`.
+   2. Inside scripts/verify-pack.mjs, `runVerifyCli` does, in order: `parseManifest` and `generateReadme`.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -78,7 +74,6 @@ Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 
-- 1 read uses a path built at run time and is not named here.
 - 1 write and 24 reads go to a path their caller passes, not to this repository.
 - 2 commands are built at run time and not followed, all of them in tests.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.

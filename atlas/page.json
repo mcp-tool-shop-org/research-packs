@@ -28,73 +28,39 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 6,
+      "added": 0,
       "assigned": 0,
-      "changed": 36,
+      "changed": 9,
       "moved": 0,
-      "parts": 7,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "Verify now also runs site/astro.config.mjs, site/src/ and tests/docs-integrity.test.mjs.",
+        "kind": "landing",
+        "sentence": "site/package-lock.json is now read by tests/docs-integrity.test.mjs.",
         "subjects": [
-          ".github/workflows/verify.yml",
-          "site/astro.config.mjs",
-          "site/src/",
+          "site/package-lock.json",
           "tests/docs-integrity.test.mjs"
         ]
       },
       {
-        "kind": "door",
-        "sentence": "Verify now also checks eslint.config.mjs, scripts/ and tests/.",
+        "kind": "sequence",
+        "sentence": "scripts/verify-pack.mjs now starts at `runVerifyCli`; it started at `verifyPack`.",
         "subjects": [
-          ".github/workflows/verify.yml",
-          "eslint.config.mjs",
-          "scripts/",
-          "tests/"
+          "scripts/verify-pack.mjs"
         ]
-      },
-      {
-        "kind": "landing",
-        "sentence": ".github/workflows/verify.yml is now also read by tests/docs-integrity.test.mjs.",
-        "subjects": [
-          ".github/workflows/verify.yml",
-          "tests/docs-integrity.test.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "README.es.md is now read by tests/docs-integrity.test.mjs.",
-        "subjects": [
-          "README.es.md",
-          "tests/docs-integrity.test.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "README.fr.md is now read by tests/docs-integrity.test.mjs.",
-        "subjects": [
-          "README.fr.md",
-          "tests/docs-integrity.test.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 22 more new writers and readers of places.",
-        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "6 files added and 36 changed content, across 7 parts.",
+        "sentence": "9 files changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "43e8404ad656669ff0d66358fb4bd6cc0af68b8d",
-      "generatedAt": "2026-12-29T21:37:38.919Z"
+      "commit": "cf1f97ddb5b315b4e44599652d7db35de89e87ac",
+      "generatedAt": "2026-12-29T23:27:36.126Z"
     },
     "unchanged": false
   },
@@ -103,7 +69,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "cf1f97ddb5b315b4e44599652d7db35de89e87ac",
+  "commit": "1e522ddd8fe83632eb304b291aae35878cc16a9b",
   "defaultBranch": "main",
   "derived": "7 parts, mostly JSON data (1168 files) and Markdown (431); code in HTML (174), JavaScript (15), Astro (3), CSS (2) and TypeScript (2). Work enters through 3 doors; the busiest is Verify, which reaches 4 parts. It deploys a site to GitHub Pages.",
   "doors": [
@@ -227,9 +193,8 @@
   "edges": [],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-29T23:27:36.126Z",
+  "generatedAt": "2027-01-02T05:26:21.352Z",
   "limits": [
-    "1 read uses a path built at run time and is not named here.",
     "1 write and 24 reads go to a path their caller passes, not to this repository.",
     "2 commands are built at run time and not followed, all of them in tests.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
@@ -271,12 +236,12 @@
       ]
     },
     {
-      "entry": "verifyPack",
+      "entry": "runVerifyCli",
       "file": "scripts/verify-pack.mjs",
       "inner": [],
       "part": "scripts",
       "partLabel": "scripts",
-      "phrase": "`verifyPack`",
+      "phrase": "`runVerifyCli`",
       "steps": [
         {
           "name": "parseManifest",

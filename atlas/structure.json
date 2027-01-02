@@ -7654,7 +7654,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 1,
+      "dynamicReads": 0,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
@@ -7708,11 +7708,12 @@
           "path": "scripts/manifest-schema.mjs"
         },
         {
-          "entry": "generateReadme",
+          "entry": "runSummarizeCli",
           "entryRule": 1,
           "exports": [
             "extractSummary",
-            "generateReadme"
+            "generateReadme",
+            "runSummarizeCli"
           ],
           "failurePaths": [
             {
@@ -7731,15 +7732,17 @@
               "line": 41
             },
             {
+              "in": "runSummarizeCli",
               "kind": "catch",
-              "line": 131
+              "line": 136
             },
             {
+              "in": "runSummarizeCli",
               "kind": "catch",
-              "line": 139
+              "line": 144
             }
           ],
-          "hash": "eb0957df7f128c4e03d89642cc267a9bbb08cae43efaa9aa48015fc67cf35faf",
+          "hash": "9fcc253f027662913da05dd2daa201d7034287d8754bf96291913cc8a5dcf313",
           "importsFiles": [
             "scripts/is-main.mjs",
             "scripts/manifest-schema.mjs"
@@ -7757,9 +7760,25 @@
                 }
               ],
               "exported": true,
-              "invokedAtTopLevel": true,
+              "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "generateReadme"
+            },
+            {
+              "calls": [
+                {
+                  "line": 36,
+                  "name": "parseManifest",
+                  "target": {
+                    "file": "scripts/manifest-schema.mjs"
+                  },
+                  "via": "generateReadme"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "runSummarizeCli"
             }
           ]
         },
@@ -7813,10 +7832,12 @@
           ]
         },
         {
-          "entry": "verifyPack",
+          "entry": "runVerifyCli",
           "entryRule": 1,
           "exports": [
+            "expandPackageArgs",
             "isSafePackRelativePath",
+            "runVerifyCli",
             "verifyPack"
           ],
           "failurePaths": [
@@ -7861,11 +7882,12 @@
               "line": 231
             },
             {
+              "in": "expandPackageArgs",
               "kind": "catch",
-              "line": 363
+              "line": 373
             }
           ],
-          "hash": "9eb7ed9442908afc2c83025d08bcf6dded5ffd5f88ae18ffba5afd5038f27db1",
+          "hash": "a55c732bf608e1181c437c2fc9f2e9591beabc7e5e0a1d1a24c1031eef538764",
           "importsFiles": [
             "scripts/is-main.mjs",
             "scripts/manifest-schema.mjs",
@@ -7883,6 +7905,29 @@
                   }
                 },
                 {
+                  "line": 310,
+                  "name": "generateReadme",
+                  "target": {
+                    "file": "scripts/summarize-pack.mjs"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "verifyPack"
+            },
+            {
+              "calls": [
+                {
+                  "line": 124,
+                  "name": "parseManifest",
+                  "target": {
+                    "file": "scripts/manifest-schema.mjs"
+                  },
+                  "via": "verifyPack"
+                },
+                {
                   "inner": [
                     {
                       "line": 36,
@@ -7896,13 +7941,14 @@
                   "name": "generateReadme",
                   "target": {
                     "file": "scripts/summarize-pack.mjs"
-                  }
+                  },
+                  "via": "verifyPack"
                 }
               ],
               "exported": true,
               "invokedAtTopLevel": true,
               "isDefaultExport": false,
-              "name": "verifyPack"
+              "name": "runVerifyCli"
             }
           ]
         }
@@ -7996,7 +8042,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "4b31e96c96e67dd222cf550e2c36dcd7c2e136ce241c6e671d2c2f77a914336d",
+          "hash": "5bcf2a5ed07ef9bedb02c1ef03ff8a9b508e4a727e88cc56c3c02aa3612c8dcc",
           "importNames": [
             {
               "form": "import",
@@ -8036,7 +8082,7 @@
           "path": "site/check-a11y.mjs"
         },
         {
-          "hash": "8fe7c541f7961c451efa60a154f3d2d3954d3b200bf8f3f6169c4d5785e652e1",
+          "hash": "e096a9aca65ffb73d7856b66cf54c6498050a7aba1cdebf4f8b709ae8360ed92",
           "path": "site/package-lock.json"
         },
         {
@@ -8088,7 +8134,7 @@
           "path": "site/src/components/MarkdownContent.astro"
         },
         {
-          "hash": "162d4923bfef0a7becac195418ada3878b4865cd056379cae5b3e90323ff6d85",
+          "hash": "15e02ec3af746800968d147037ccf7c11b4aff45f620cec404bcff39ba5f45ac",
           "importNames": [
             {
               "form": "import",
@@ -8303,7 +8349,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "2b582178e8143f8088d9cf61c0aea8ff7f3f4240b9bbc7b6ebad34cc0b83771b",
+          "hash": "9189b26921949c4dab5c702bb14e6a13bd82f4283889e54eee45856b27bc43f5",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -8330,7 +8376,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "f08e758a616e10180fc6e788042cfcec75f2fd3592f15bb76a44dd984279d41e",
+          "hash": "16f2b09028f6433a55b7d84b9f9209e0548c2b06c6b101aa74fee4f489dc6124",
           "importNames": [
             {
               "form": "import",
@@ -8477,7 +8523,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "adecd7c272947d32bee0852966d6c5ccb3e8a2d132987d37fa9916d29cdb8f9f",
+          "hash": "af29e707f1254a4abbce8a8896289928a427d4b77d8f2f5281c377bc681bbf91",
           "importNames": [
             {
               "form": "import",
@@ -8491,6 +8537,12 @@
                 },
                 {
                   "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
                 }
               ],
               "purl": "pkg:npm/vitest",
@@ -8499,7 +8551,8 @@
             }
           ],
           "importsFiles": [
-            "scripts/summarize-pack.mjs"
+            "scripts/summarize-pack.mjs",
+            "tests/helpers/setup-mock-pack.mjs"
           ],
           "packages": [
             {
@@ -8508,6 +8561,9 @@
             }
           ],
           "path": "tests/summarize-pack.test.mjs",
+          "spawns": [
+            "scripts/summarize-pack.mjs"
+          ],
           "testFramework": "vitest"
         },
         {
@@ -8558,7 +8614,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "37024e5d12aa7a202bcc5b0af190e33b2a0b88f3b71b7ff2984936d2e3a4d2e5",
+          "hash": "41ad0af9e738ff5a97edeee154f4233973013ebaba21264513e763598697ce2c",
           "importNames": [
             {
               "form": "import",
@@ -9188,7 +9244,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "cf1f97ddb5b315b4e44599652d7db35de89e87ac",
+    "commit": "1e522ddd8fe83632eb304b291aae35878cc16a9b",
     "tracked": 1919
   },
   "landings": [
@@ -9725,6 +9781,18 @@
         }
       ],
       "target": "site/astro.config.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/docs-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/package-lock.json",
       "writers": []
     },
     {

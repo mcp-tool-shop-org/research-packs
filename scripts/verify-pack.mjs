@@ -338,50 +338,95 @@ const USAGE = [
   '  -h, --help  Show this help message and exit 0',
 ].join('\n');
 
-if (isMainModule(import.meta.url)) {
-  // CLI entrypoint
-  const args = process.argv.slice(2);
+function globSegmentToRegex(pattern) {
+  const escaped = pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+  return new RegExp(`^${escaped}$`);
+}
+
+/**
+ * Expands CLI package arguments, supporting single-segment `*` wildcards (e.g.
+ * `packages/*`, `packages/comfy*`, `packages/*-durability`) when the shell does
+ * not expand them. Empty or invalid wildcard patterns are returned as errors so
+ * the CLI never silently exits 0.
+ * @param {string[]} args
+ * @returns {{ targets: string[], errors: string[] }}
+ */
+export function expandPackageArgs(args) {
+  const targets = [];
+  const errors = [];
+  for (const arg of args) {
+    if (!arg.includes('*')) {
+      targets.push(arg);
+      continue;
+    }
+    const cleaned = arg.replace(/[/\\]+$/, '');
+    const sepIdx = Math.max(cleaned.lastIndexOf('/'), cleaned.lastIndexOf('\\'));
+    const baseDir = sepIdx === -1 ? '.' : cleaned.slice(0, sepIdx) || '/';
+    const pattern = sepIdx === -1 ? cleaned : cleaned.slice(sepIdx + 1);
+    if (baseDir.includes('*')) {
+      errors.push(`Unsupported multi-segment wildcard pattern: ${arg}`);
+      continue;
+    }
+    let entries;
+    try {
+      entries = readdirSync(baseDir, { withFileTypes: true });
+    } catch {
+      errors.push(`No package directories matched pattern: ${arg}`);
+      continue;
+    }
+    const matcher = globSegmentToRegex(pattern);
+    const matched = entries
+      .filter((e) => e.isDirectory() && matcher.test(e.name))
+      .map((e) => (sepIdx === -1 ? e.name : join(baseDir, e.name)))
+      .sort();
+    if (matched.length === 0) {
+      errors.push(`No package directories matched pattern: ${arg}`);
+      continue;
+    }
+    targets.push(...matched);
+  }
+  return { targets, errors };
+}
+
+/**
+ * Runs the verify-pack CLI logic and returns the process exit code (0 or 1).
+ * @param {string[]} args
+ * @param {{ log: (msg: string) => void, error: (msg: string) => void }} [io]
+ * @returns {number}
+ */
+export function runVerifyCli(args, io = { log: console.log, error: console.error }) {
   if (args.includes('--help') || args.includes('-h')) {
-    console.log(USAGE);
-    process.exit(0);
+    io.log(USAGE);
+    return 0;
   }
   if (args.length === 0) {
-    console.error('Usage: node scripts/verify-pack.mjs <package-dir> [...]');
-    process.exit(1);
+    io.error('Usage: node scripts/verify-pack.mjs <package-dir> [...]');
+    return 1;
   }
 
-  // Expand glob-like "packages/*" if shell doesn't expand it (Windows)
-  const packageDirs = [];
-  for (const arg of args) {
-    if (arg.includes('*')) {
-      const base = arg.replace(/\*.*$/, '').replace(/[/\\]$/, '');
-      try {
-        const entries = readdirSync(base, { withFileTypes: true });
-        for (const e of entries) {
-          if (e.isDirectory()) packageDirs.push(join(base, e.name));
-        }
-      } catch {
-        packageDirs.push(arg);
-      }
-    } else {
-      packageDirs.push(arg);
-    }
+  const { targets, errors } = expandPackageArgs(args);
+  let allPassed = errors.length === 0;
+  for (const err of errors) {
+    io.error(`FAIL  ${err}`);
   }
 
-  let allPassed = true;
-  for (const dir of packageDirs) {
+  for (const dir of targets) {
     const result = verifyPack(dir);
     if (result.pass) {
       const s = result.summary;
-      console.log(`PASS  ${result.name}`);
-      console.log(`      sections=${s.sections} accepted_claims=${s.accepted_claims} artifacts_verified=${s.artifacts_verified}`);
-      console.log(`      receipt_sha256=${s.receipt_sha256} (${s.receipt_bytes} bytes)`);
+      io.log(`PASS  ${result.name}`);
+      io.log(`      sections=${s.sections} accepted_claims=${s.accepted_claims} artifacts_verified=${s.artifacts_verified}`);
+      io.log(`      receipt_sha256=${s.receipt_sha256} (${s.receipt_bytes} bytes)`);
     } else {
-      console.error(`FAIL  ${result.name}`);
-      console.error(`      ${result.reason}`);
+      io.error(`FAIL  ${result.name}`);
+      io.error(`      ${result.reason}`);
       allPassed = false;
     }
   }
 
-  process.exit(allPassed ? 0 : 1);
+  return allPassed ? 0 : 1;
+}
+
+if (isMainModule(import.meta.url)) {
+  process.exit(runVerifyCli(process.argv.slice(2)));
 }

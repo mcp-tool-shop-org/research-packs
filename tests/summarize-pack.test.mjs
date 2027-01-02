@@ -1,5 +1,22 @@
-import { describe, it, expect } from 'vitest';
-import { generateReadme } from '../scripts/summarize-pack.mjs';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { extractSummary, generateReadme, runSummarizeCli } from '../scripts/summarize-pack.mjs';
+import { buildMockPack } from './helpers/setup-mock-pack.mjs';
+
+const SUMMARIZE_SCRIPT = fileURLToPath(new URL('../scripts/summarize-pack.mjs', import.meta.url));
+
+function runSummarizeSubprocess(args) {
+  try {
+    const out = execFileSync(process.execPath, [SUMMARIZE_SCRIPT, ...args], { encoding: 'utf8' });
+    return { code: 0, stdout: out, stderr: '' };
+  } catch (e) {
+    return { code: e.status ?? 1, stdout: e.stdout ?? '', stderr: e.stderr ?? '' };
+  }
+}
 
 const VALID_MANIFEST = {
   name: 'test-pack',
@@ -121,5 +138,94 @@ describe('generateReadme', () => {
     expect(readme).toContain('# test-pack');
     // summary section should be present but empty
     expect(readme).toContain('## Executive summary');
+  });
+
+  it('throws TypeError when finalReport is not a string', () => {
+    expect(() => extractSummary(/** @type {any} */ (null))).toThrow(TypeError);
+    expect(() => generateReadme(VALID_MANIFEST, /** @type {any} */ (123))).toThrow(TypeError);
+  });
+});
+
+describe('summarize-pack CLI', () => {
+  let tmpDir;
+
+  beforeEach(() => {
+    tmpDir = mkdtempSync(join(tmpdir(), 'research-packs-summarize-'));
+    buildMockPack(tmpDir);
+  });
+
+  afterEach(() => rmSync(tmpDir, { recursive: true, force: true }));
+
+  const capture = () => {
+    const logs = [];
+    const errs = [];
+    return {
+      io: { log: (m) => logs.push(m), error: (m) => errs.push(m) },
+      logs,
+      errs,
+    };
+  };
+
+  it('prints usage and returns 0 on --help and -h', () => {
+    for (const flag of ['--help', '-h']) {
+      const c = capture();
+      expect(runSummarizeCli([flag], c.io)).toBe(0);
+      expect(c.logs.join('\n')).toContain('Usage:');
+    }
+  });
+
+  it('exits 1 when invoked with zero arguments', () => {
+    const c = capture();
+    expect(runSummarizeCli([], c.io)).toBe(1);
+    expect(c.errs.join('\n')).toContain('Usage:');
+
+    const sub = runSummarizeSubprocess([]);
+    expect(sub.code).toBe(1);
+    expect(sub.stderr).toContain('Usage:');
+  });
+
+  it('exits 1 when pack.manifest.json or synthesis/final-report.md is missing', () => {
+    rmSync(join(tmpDir, 'pack.manifest.json'));
+    const c1 = capture();
+    expect(runSummarizeCli([tmpDir], c1.io)).toBe(1);
+    expect(c1.errs.join('\n')).toContain('pack.manifest.json not found');
+
+    const sub1 = runSummarizeSubprocess([tmpDir]);
+    expect(sub1.code).toBe(1);
+    expect(sub1.stderr).toContain('pack.manifest.json not found');
+
+    buildMockPack(tmpDir);
+    rmSync(join(tmpDir, 'synthesis/final-report.md'));
+    const c2 = capture();
+    expect(runSummarizeCli([tmpDir], c2.io)).toBe(1);
+    expect(c2.errs.join('\n')).toContain('synthesis/final-report.md not found');
+  });
+
+  it('exits 1 on malformed JSON or schema-invalid manifest', () => {
+    writeFileSync(join(tmpDir, 'pack.manifest.json'), '{not-json', 'utf8');
+    const c1 = capture();
+    expect(runSummarizeCli([tmpDir], c1.io)).toBe(1);
+    expect(c1.errs.join('\n')).toContain('ERROR reading inputs');
+
+    writeFileSync(join(tmpDir, 'pack.manifest.json'), JSON.stringify({ name: 'bad' }), 'utf8');
+    const c2 = capture();
+    expect(runSummarizeCli([tmpDir], c2.io)).toBe(1);
+    expect(c2.errs.join('\n')).toContain('ERROR generating README');
+  });
+
+  it('writes deterministic README.md both in-process and via subprocess', () => {
+    rmSync(join(tmpDir, 'README.md'));
+    const c = capture();
+    expect(runSummarizeCli([tmpDir], c.io)).toBe(0);
+    expect(c.logs.join('\n')).toContain('Written:');
+    const writtenInProcess = readFileSync(join(tmpDir, 'README.md'), 'utf8');
+    expect(writtenInProcess).toContain('# mock-pack');
+
+    rmSync(join(tmpDir, 'README.md'));
+    const sub = runSummarizeSubprocess([tmpDir]);
+    expect(sub.code).toBe(0);
+    expect(sub.stdout).toContain('Written:');
+    const writtenSubprocess = readFileSync(join(tmpDir, 'README.md'), 'utf8');
+    expect(writtenSubprocess).toBe(writtenInProcess);
   });
 });

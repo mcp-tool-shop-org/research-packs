@@ -164,6 +164,10 @@ describe('documentation and README integrity guards', () => {
     const searchAstro = readFileSync(join(REPO_ROOT, 'site/src/components/Search.astro'), 'utf8');
     expect(searchAstro).toContain("querySelector('site-search button[data-open-modal]')");
     expect(searchAstro).toContain('shortcut.remove()');
+    expect(searchAstro).toContain('.pagefind-ui__message');
+    expect(searchAstro).toContain("'role', 'status'");
+    expect(searchAstro).toContain("'aria-live', 'polite'");
+    expect(searchAstro).toContain("'aria-atomic', 'true'");
 
     const mdContentAstro = readFileSync(join(REPO_ROOT, 'site/src/components/MarkdownContent.astro'), 'utf8');
     expect(mdContentAstro).toContain('@mcptoolshop/site-theme/accessible-tables');
@@ -173,6 +177,15 @@ describe('documentation and README integrity guards', () => {
     expect(customCss).toContain('.st-table-wrap');
     expect(customCss).toContain('#71717a');
     expect(customCss).toContain('#888b96');
+    expect(customCss).toContain('.title-wrapper');
+    expect(customCss).toContain('overflow-wrap: anywhere');
+    expect(customCss).toContain('--ec-focusBrd');
+    expect(customCss).toContain('.pagefind-ui__search-input::placeholder');
+    expect(customCss).toContain('opacity: 1');
+
+    const siteLock = JSON.parse(readFileSync(join(REPO_ROOT, 'site/package-lock.json'), 'utf8'));
+    expect(siteLock.packages['node_modules/js-yaml'].version).not.toBe('4.3.2');
+    expect(siteLock.packages['node_modules/js-yaml'].version).toBe('4.3.3');
 
     const workflow = readFileSync(join(REPO_ROOT, '.github/workflows/verify.yml'), 'utf8');
     expect(workflow).toContain('permissions: {}');

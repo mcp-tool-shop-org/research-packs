@@ -99,15 +99,20 @@ const USAGE = [
   '  -h, --help  Show this help message and exit 0',
 ].join('\n');
 
-if (isMainModule(import.meta.url)) {
-  const args = process.argv.slice(2);
+/**
+ * Runs the summarize-pack CLI logic and returns the process exit code (0 or 1).
+ * @param {string[]} args
+ * @param {{ log: (msg: string) => void, error: (msg: string) => void }} [io]
+ * @returns {number}
+ */
+export function runSummarizeCli(args, io = { log: console.log, error: console.error }) {
   if (args.includes('--help') || args.includes('-h')) {
-    console.log(USAGE);
-    process.exit(0);
+    io.log(USAGE);
+    return 0;
   }
   if (args.length === 0) {
-    console.error('Usage: node scripts/summarize-pack.mjs <package-dir>');
-    process.exit(1);
+    io.error('Usage: node scripts/summarize-pack.mjs <package-dir>');
+    return 1;
   }
 
   const packageDir = resolve(args[0]);
@@ -116,12 +121,12 @@ if (isMainModule(import.meta.url)) {
   const readmePath = join(packageDir, 'README.md');
 
   if (!existsSync(manifestPath)) {
-    console.error(`ERROR: pack.manifest.json not found at ${manifestPath}`);
-    process.exit(1);
+    io.error(`ERROR: pack.manifest.json not found at ${manifestPath}`);
+    return 1;
   }
   if (!existsSync(finalReportPath)) {
-    console.error(`ERROR: synthesis/final-report.md not found at ${finalReportPath}`);
-    process.exit(1);
+    io.error(`ERROR: synthesis/final-report.md not found at ${finalReportPath}`);
+    return 1;
   }
 
   let manifest, finalReport;
@@ -129,18 +134,23 @@ if (isMainModule(import.meta.url)) {
     manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
     finalReport = readFileSync(finalReportPath, 'utf8');
   } catch (e) {
-    console.error(`ERROR reading inputs: ${e.message}`);
-    process.exit(1);
+    io.error(`ERROR reading inputs: ${e.message}`);
+    return 1;
   }
 
   let readme;
   try {
     readme = generateReadme(manifest, finalReport);
   } catch (e) {
-    console.error(`ERROR generating README: ${e.message}`);
-    process.exit(1);
+    io.error(`ERROR generating README: ${e.message}`);
+    return 1;
   }
 
   writeFileSync(readmePath, readme, 'utf8');
-  console.log(`Written: ${readmePath}`);
+  io.log(`Written: ${readmePath}`);
+  return 0;
+}
+
+if (isMainModule(import.meta.url)) {
+  process.exit(runSummarizeCli(process.argv.slice(2)));
 }
