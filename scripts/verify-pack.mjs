@@ -160,17 +160,6 @@ export function verifyPack(packageDir) {
       name: packName,
     };
   }
-  if (receipt.integrity_checks !== undefined) {
-    if (!Array.isArray(receipt.integrity_checks)) {
-      return { pass: false, reason: 'freeze-receipt.json integrity_checks must be an array', name: packName };
-    }
-    for (const check of receipt.integrity_checks) {
-      if (check === null || typeof check !== 'object' || Array.isArray(check) || check.passed !== true) {
-        const checkName = check && typeof check === 'object' && 'name' in check ? String(check.name) : 'unknown';
-        return { pass: false, reason: `Failing integrity check in freeze-receipt.json: ${checkName}`, name: packName };
-      }
-    }
-  }
   if (receipt.canonical_artifact_hashes !== undefined && !Array.isArray(receipt.canonical_artifact_hashes)) {
     return { pass: false, reason: 'freeze-receipt.json canonical_artifact_hashes must be an array', name: packName };
   }
@@ -268,6 +257,46 @@ export function verifyPack(packageDir) {
     verified++;
   }
   const fail = reason => ({ pass: false, reason, name: packName });
+  if (!Array.isArray(receipt.integrity_checks) || receipt.integrity_checks.length === 0) {
+    return fail('freeze-receipt.json integrity_checks must be a non-empty array');
+  }
+  for (const check of receipt.integrity_checks) {
+    if (check === null || typeof check !== 'object' || Array.isArray(check) || check.passed !== true) {
+      const checkName = check && typeof check === 'object' && 'name' in check ? String(check.name) : 'unknown';
+      return fail(`Failing integrity check in freeze-receipt.json: ${checkName}`);
+    }
+  }
+  if (typeof receipt.pack_topic !== 'string' || receipt.pack_topic !== parsed.data.topic) {
+    return fail('Manifest topic does not match freeze-receipt.json pack_topic');
+  }
+  if (typeof receipt.frozen_at !== 'string' || receipt.frozen_at !== parsed.data.frozen_at) {
+    return fail('Manifest frozen_at does not match freeze-receipt.json frozen_at');
+  }
+  if (!Array.isArray(receipt.sections) || receipt.sections.length === 0) {
+    return fail('freeze-receipt.json sections must be a non-empty array');
+  }
+  const receiptSections = new Map();
+  for (const sec of receipt.sections) {
+    if (sec === null || typeof sec !== 'object' || Array.isArray(sec) || typeof sec.section_id !== 'string' || sec.section_id.length === 0) {
+      return fail('Invalid section entry in freeze-receipt.json');
+    }
+    if (receiptSections.has(sec.section_id)) {
+      return fail(`Duplicate section_id in freeze-receipt.json: ${sec.section_id}`);
+    }
+    receiptSections.set(sec.section_id, sec);
+  }
+  if (receiptSections.size !== parsed.data.sections.length) {
+    return fail(`Manifest section count (${parsed.data.sections.length}) does not match freeze-receipt.json (${receiptSections.size})`);
+  }
+  for (const mSec of parsed.data.sections) {
+    const rSec = receiptSections.get(mSec.id);
+    if (!rSec) {
+      return fail(`Manifest section "${mSec.id}" missing from freeze-receipt.json`);
+    }
+    if (!legacy && rSec.accepted_claims !== mSec.accepted_claims) {
+      return fail(`Manifest accepted_claims mismatch for section "${mSec.id}" (manifest=${mSec.accepted_claims}, receipt=${rSec.accepted_claims})`);
+    }
+  }
   if (!receipt.canonical_artifact_hashes?.length) {
     return fail('Incomplete freeze fingerprints: canonical_artifact_hashes is empty');
   }

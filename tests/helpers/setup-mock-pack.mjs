@@ -75,9 +75,13 @@ export function buildMockPack(dir) {
   // Build the freeze receipt
   const receipt = {
     pack_id: 'mock0001',
-    pack_topic: 'mock',
+    pack_topic: 'A mock research topic for testing purposes',
     frozen_at: '2026-01-01T00:00:00.000Z',
     verdict: 'frozen',
+    sections: [
+      { section_id: '01-intro', status: 'frozen', accepted_claims: 5 },
+      { section_id: '02-methods', status: 'frozen', accepted_claims: 3 },
+    ],
     pack_audit_hash: canonicalFiles['audits/pack-audit.json'].hash,
     handoff_hash: canonicalFiles['handoffs/cowork-handoff.json'].hash,
     canonical_artifact_hashes: [
