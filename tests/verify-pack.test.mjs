@@ -79,6 +79,16 @@ describe('verify-pack.mjs', () => {
     'verdict_refused',
     'verdict_missing',
     'failing_integrity_check',
+    'missing_integrity_checks',
+    'empty_integrity_checks',
+    'topic_mismatch',
+    'frozen_at_mismatch',
+    'missing_sections',
+    'invalid_section_entry',
+    'duplicate_section_id',
+    'section_count_mismatch',
+    'section_id_mismatch',
+    'section_claims_mismatch',
   ])('refuses incomplete or inconsistent %s', field => {
     const path = join(tmpDir, 'pack/audits/freeze-receipt.json');
     const receipt = JSON.parse(readFileSync(path, 'utf8'));
@@ -95,6 +105,26 @@ describe('verify-pack.mjs', () => {
     else if (field === 'verdict_missing') delete receipt.verdict;
     else if (field === 'failing_integrity_check') {
       receipt.integrity_checks = [{ name: 'pack_audit_ready', passed: false, detail: 'failed' }];
+    } else if (field === 'missing_integrity_checks') {
+      delete receipt.integrity_checks;
+    } else if (field === 'empty_integrity_checks') {
+      receipt.integrity_checks = [];
+    } else if (field === 'topic_mismatch') {
+      receipt.pack_topic = 'Tampered topic string';
+    } else if (field === 'frozen_at_mismatch') {
+      receipt.frozen_at = '2025-12-31T00:00:00.000Z';
+    } else if (field === 'missing_sections') {
+      delete receipt.sections;
+    } else if (field === 'invalid_section_entry') {
+      receipt.sections = [null];
+    } else if (field === 'duplicate_section_id') {
+      receipt.sections = [receipt.sections[0], { ...receipt.sections[0] }];
+    } else if (field === 'section_count_mismatch') {
+      receipt.sections = [receipt.sections[0]];
+    } else if (field === 'section_id_mismatch') {
+      receipt.sections[1].section_id = '99-forged';
+    } else if (field === 'section_claims_mismatch') {
+      receipt.sections[0].accepted_claims = 999;
     } else receipt[field] = field.endsWith('hashes') ? [] : '0'.repeat(64);
     const content = JSON.stringify(receipt);
     writeFileSync(path, content);
